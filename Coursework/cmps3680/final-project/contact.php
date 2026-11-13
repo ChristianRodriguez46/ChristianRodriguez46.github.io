@@ -7,6 +7,22 @@ $mail_To= 'crodriguez4643@gmail.com';
 $mail_message = "";
 $error = "";
 
+// The checked values, kept for the subject line, the mail headers and the reply page
+$fname = "";
+$lname = "";
+$email = "";
+
+// A field that is missing from the request never reaches the loop below,
+// so the required ones are checked here first
+$required = ["fname" => "first name", "lname" => "last name", "email" => "email address", "message" => "message"];
+foreach ($required as $field => $label)
+{
+    if (!isset($_POST[$field]))
+    {
+        $error .= "Missing $label<br>";
+    }
+}
+
 // Sanitize and process form data
 foreach ($_POST as $key => $value ) 
 {
@@ -46,15 +62,18 @@ foreach ($_POST as $key => $value )
     }
     if ($key == "fname") 
     {
-        if (!empty($value) && validFname($key)) 
+        // Validate the submitted value, not the name of the field
+        if (!empty($value) && validFname($value)) 
         {
+            $fname = $value;
             $mail_message .= "First Name: $value \n";
         } else {
             $error .= "Invalid first name<br>";
         }
     } 
     if ($key == "lname") {
-        if (!empty($value) && validLname($key)) {
+        if (!empty($value) && validLname($value)) {
+            $lname = $value;
             $mail_message .= "Last Name: $value\n";
         } else {
             $error .= "Invalid last name<br>";
@@ -62,6 +81,7 @@ foreach ($_POST as $key => $value )
     }
     if ($key == "email") {
         if (!empty($value) && validEmail($value)) {
+            $email = $value;
             $mail_message .= "Email: $value\n";
         } else {
             $error .= "Invalid email address<br>";
@@ -78,12 +98,15 @@ foreach ($_POST as $key => $value )
 
 
 
-// If there are no errors, send the email
+// If there are no errors, send the email.
+// The subject and headers use the checked values, never raw $_POST: a name is
+// letters only and the email passed validEmail, so neither can carry a line
+// break that would add a mail header.
 if (empty($error)) {
-    $mail_subject = 'Contact Form from: ' . $_POST['fname'] . ' ' . $_POST['lname'];
+    $mail_subject = 'Contact Form from: ' . $fname . ' ' . $lname;
     $mail_header = [
-        'From' => $_POST['email'],
-        'Reply-To' => $_POST['email'],
+        'From' => $email,
+        'Reply-To' => $email,
         'X-Mailer' => 'PHP/' . phpversion()
     ];
     
@@ -99,11 +122,11 @@ if (empty($error)) {
         <!--bootstrap-->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"> 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" rel="stylesheet"> 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
 
         <!--Jquery-->
-        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
         <!--scipt and Css-->
         <!-- <script src="./scripts/contact.js"></script> -->
         <link rel='stylesheet' type='text/css' href="./styles/contact.css">
@@ -156,8 +179,9 @@ if (empty($error)) {
                     }
                     else 
                     {
-                        echo "<p>Thank you for your message ". $_POST['fname'] ."!</p>";
-                        echo "<p>Our team will get back to you shortly at " . $_POST['email'] . "</p>";
+                        // Escape on output as well, so nothing submitted can be read as HTML
+                        echo "<p>Thank you for your message ". htmlspecialchars($fname, ENT_QUOTES, 'UTF-8') ."!</p>";
+                        echo "<p>Our team will get back to you shortly at " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</p>";
                     }
                 ?>
             </div>
