@@ -73,8 +73,10 @@
     --nav-bg: rgb(255 255 255 / 0.72);
     --nav-ink: #1d1d1f;
 
-    /* Keyboard focus ring (same blue Apple uses) */
-    --focus: rgb(0 125 250 / 0.6);
+    /* Keyboard focus ring. Solid, not see-through: a ring has to stand out
+       3:1 from whatever it sits on (WCAG 1.4.11). This blue does on every
+       light surface and on the black tile and terminal. */
+    --focus: #0071e3;
 
     /* Sizes */
     --nav-h: 52px;
@@ -103,6 +105,9 @@
         --ink-2: #a1a1a6;
 
         --link: #2997ff;
+
+        /* Lighter ring for dark surfaces; still 3:1 on the light tile */
+        --focus: #0f87ff;
 
         --contrast: #f5f5f7;
         --contrast-ink: #1d1d1f;
