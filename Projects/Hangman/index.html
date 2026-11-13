@@ -61,7 +61,7 @@
         <div class="game-container" id="main">
             <div class="game-inner">
                 <!-- Alphabet Buttons -->
-                <div class="letters"></div>
+                <div class="letters" role="group" aria-label="Guess a letter"></div>
         
                 <!-- 3-D Hangman -->
                 <div class="hangman-container">
@@ -131,6 +131,9 @@
                 btn.type = 'radio';
                 btn.className = 'letter-btn';
                 btn.dataset.letter = ch;
+                // The visible letter is drawn by CSS, which screen readers do not
+                // read as a name, so each input also carries the letter as its label
+                btn.setAttribute('aria-label', ch);
 
                 // mark correct vs. wrong for styling
                 if (word.includes(ch.toLowerCase())) btn.setAttribute('correct', '');
