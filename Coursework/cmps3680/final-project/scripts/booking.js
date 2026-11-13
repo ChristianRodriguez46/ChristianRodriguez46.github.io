@@ -10,12 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // Parse the query string into a URLSearchParams object
         const urlParams = new URLSearchParams(queryString);
 
-        // Build an output string based on the retrieved values
-        let html = "";
-        html += displayPersonalInfo(urlParams);
+        // Build the output from the retrieved values (as text nodes, see addLine)
+        const info = displayPersonalInfo(urlParams);
 
-        // Display the output string in the "output" div
-        document.getElementById("output").innerHTML = html;
+        // Display the output in the "output" div
+        document.getElementById("output").replaceChildren(info);
 
         // Call the unified function to display checked values
         displayCheckedValues(urlParams);
@@ -64,7 +63,7 @@ function validateForm() {
 // Unified function to display personal information
 function displayPersonalInfo(urlParams) {
 
-    let html = "";
+    const info = document.createDocumentFragment();
 
     const fname = urlParams.get('fname');
     const lname = urlParams.get('lname');
@@ -75,36 +74,44 @@ function displayPersonalInfo(urlParams) {
     const p_service = urlParams.get('p_service');
 
     if (fname) {
-        html += "Name: " + fname + "<br>";
+        addLine(info, "Name: ", fname);
     }
 
     if (lname) {
-        html += "Name: " + fname + "<br>";
+        addLine(info, "Name: ", fname);
     }
 
     if (email) {
-        html += "Email: " + email + "<br>";
+        addLine(info, "Email: ", email);
     }
 
     if (address) {
-        html += "Address: " + address + "<br>";
+        addLine(info, "Address: ", address);
     }
 
     if(car){
-        html += "Car: " + car + "<br>";
+        addLine(info, "Car: ", car);
     }
 
     if (date) {
         // Format the date and time
         const formattedDate = formatDateTime(date);
-        html += "Date: " + formattedDate + "<br>";
+        addLine(info, "Date: ", formattedDate);
     }
 
     if (p_service) {
-        html += "Package: " + p_service + "<br>";
+        addLine(info, "Package: ", p_service);
     }
 
-    return html;
+    return info;
+}
+
+// Adds one "Label: value" line to the output. The value goes in as a text
+// node, so anything typed into the URL is shown as text and never runs as
+// HTML or script.
+function addLine(parent, label, value) {
+    parent.appendChild(document.createTextNode(label + value));
+    parent.appendChild(document.createElement("br"));
 }
 
 // Function to format date and time
@@ -154,16 +161,19 @@ function displayCheckedValues(urlParams) {
     // Check if there are selected values
     if (selectedValues.length > 0) {
 
-        // Build an HTML list based on the selected values
-        let output = '<h6>Individual Services:</h6> <ul>';
+        // Build the list from elements, with each value set as text
+        const heading = document.createElement('h6');
+        heading.textContent = 'Individual Services:';
+        const list = document.createElement('ul');
 
         selectedValues.forEach(function (value) {
-            output += '<li>' + value + '</li>';
+            const item = document.createElement('li');
+            item.textContent = value;
+            list.appendChild(item);
         });
-        output += '</ul>';
 
-        // Display the HTML list in the "output" div
-        document.getElementById("Is_container").innerHTML = output;
+        // Display the list in the "Is_container" div
+        document.getElementById("Is_container").replaceChildren(heading, list);
 
     } else {
         // Display an alert if no checkboxes or individual services are selected

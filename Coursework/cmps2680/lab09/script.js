@@ -1,8 +1,6 @@
 window.addEventListener("load", function(){
 
     const queryString = window.location.search;
-    //ostring means output string
-    let html = "";
 
     if(queryString != ""){
         const urlParams = new URLSearchParams(queryString);
@@ -13,14 +11,20 @@ window.addEventListener("load", function(){
         const email = urlParams.get('email');
         const birthday = urlParams.get('birthday');
         
-        //build an output string
-        html += "First Name: " + fName + "<br>"
-        html += "Last Name: " + lName + "<br>"
-        html += "Email: " + email + "<br>"
-        html += "Birthday: " + birthday + "<br>";
-        
-        //writes 'output string' to the "output div"
-        document.getElementById("Output").innerHTML = html;
+        //builds the output in the "output div", one line per value
+        const output = document.getElementById("Output");
+        output.replaceChildren();
+        addLine(output, "First Name: ", fName);
+        addLine(output, "Last Name: ", lName);
+        addLine(output, "Email: ", email);
+        addLine(output, "Birthday: ", birthday);
 
     };
 });
+
+//adds one "Label: value" line. The value goes in as a text node, so anything
+//typed into the URL is shown as text and never runs as HTML or script.
+function addLine(parent, label, value) {
+    parent.appendChild(document.createTextNode(label + value));
+    parent.appendChild(document.createElement("br"));
+}

@@ -81,8 +81,14 @@
                 console.log("the form is valid")
 
                 const queryString = window.location.search;
-                //ostring means output string
-                let html = "";
+                const output = document.getElementById("output");
+
+                //adds one "Label: value" line. The value goes in as a text node, so
+                //anything typed into the URL is shown as text and never runs as HTML.
+                function addLine(label, value) {
+                    output.appendChild(document.createTextNode(label + value));
+                    output.appendChild(document.createElement("br"));
+                }
 
                 const urlParams = new URLSearchParams(queryString);
 
@@ -94,21 +100,20 @@
                 const major  = urlParams.get('major');
                 const comments  = urlParams.get('comment');
 
-                //build an output string
-                html += "First Name: " + fName + "<br>"
-                html += "Last Name: " + lName + "<br>"
-                html += "Email: " + email + "<br>"
+                //build the output, one line per value
+                output.replaceChildren();
+                addLine("First Name: ", fName);
+                addLine("Last Name: ", lName);
+                addLine("Email: ", email);
                 if(pNum != ""){
-                    html += "Phone Number: " + pNum + "<br>";
+                    addLine("Phone Number: ", pNum);
                 }
                 if(major != null){
-                    html += "Major " + major + "<br>";
+                    addLine("Major ", major);
                 }
-                html += "Comment: " + comments + "<br>";
+                addLine("Comment: ", comments);
 
-                document.getElementById("output").classList.add('complete');
-                //writes 'output string' to the "output div"
-                document.getElementById("output").innerHTML = html;
+                output.classList.add('complete');
             };
         </script>
     </body>
