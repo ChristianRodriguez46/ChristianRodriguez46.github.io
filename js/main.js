@@ -3,7 +3,7 @@
    Site behavior for christianrodriguez46.github.io
 
    Loaded at the end of every page, after anime.js:
-       <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+       <script src="vendor/animejs/anime.min.js" defer></script>
        <script src="js/main.js" defer></script>
    (Both use "defer", so they run in that order once the page is parsed.)
 
@@ -24,7 +24,7 @@
    Troubleshooting
    - Nothing animates:
        a) anime.js did not load. Open the browser console (F12) and look
-          for a failed request to cdnjs.cloudflare.com. The site still
+          for a failed request to vendor/animejs/anime.min.js. The site still
           works; content just appears without motion.
        b) Your computer has "Reduce motion" turned on (macOS: System
           Settings > Accessibility > Display; Windows: Settings >

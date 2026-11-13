@@ -89,7 +89,7 @@ What the repository contains:
 | **Testing** | <ul><li>Breakaway has unit, integration and statistics tests in its own repo, plus site checks that read this site's pages, all with Node's built-in test runner</li><li>GitHub Actions runs the site checks here on every push and pull request (<code>.github/workflows/breakaway-tests.yml</code>), and the game's repo runs its own tests</li></ul> |
 | **Accessibility** | <ul><li>Skip links, keyboard navigation and visible focus</li><li>Animations are skipped when the visitor's system has "Reduce motion" turned on</li></ul> |
 | **Privacy** | <ul><li>No analytics, cookies or tracking</li><li>Breakaway saves only its settings and best scores in the visitor's browser, and nothing is sent anywhere</li></ul> |
-| **Dependencies** | <ul><li>The site has none to install. The homepage loads the Inter font from Google Fonts and anime.js from cdnjs</li><li>Breakaway's <code>package.json</code> lists development tools only (Playwright, ESLint, TypeScript)</li></ul> |
+| **Dependencies** | <ul><li>The site has none to install. The Inter font and anime.js are served from the <code>vendor/</code> folder, with their licenses in <code>CREDITS.md</code></li><li>Breakaway's <code>package.json</code> lists development tools only (Playwright, ESLint, TypeScript)</li></ul> |
 
 ---
 

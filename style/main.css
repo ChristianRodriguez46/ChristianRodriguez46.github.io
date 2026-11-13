@@ -32,10 +32,23 @@
 
 
 /* ---------- 1. Design tokens ---------- */
+/* Inter, served from this site (vendor/inter/, SIL Open Font License 1.1)
+   so no page asks another server for its font. One file covers every
+   weight from 100 to 900 for Latin text. Browsers only download it on
+   devices that lack the system fonts listed first in --font-text. */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     color-scheme: light dark;
 
-    /* Type: San Francisco on Apple devices, Inter (loaded in the HTML)
+    /* Type: San Francisco on Apple devices, Inter (the @font-face above)
        elsewhere, then common system fallbacks. */
     --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
     --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
