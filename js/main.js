@@ -80,11 +80,19 @@
         if (!choices.motion) {
             root.dataset.motion = systemStill.matches ? 'off' : 'full';
         }
-        // Pictures that come in every color scheme: .../lime-day.webp and so on
+        // Pictures that come in every color scheme: .../electric-day.webp and so on
         document.querySelectorAll('[data-scheme-picture]').forEach(function (image) {
             var file = image.getAttribute('src').replace(/[a-z]+(?=-(day|night)\.webp$)/, window.siteDisplay.scheme());
             if (file !== image.getAttribute('src')) {
                 image.setAttribute('src', file);
+            }
+        });
+        // The icon in the browser tab: logo.svg is Electric, the default
+        document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach(function (icon) {
+            var scheme = window.siteDisplay.scheme();
+            var file = icon.getAttribute('href').replace(/images\/logo(-[a-z]+)?\.svg$/, 'images/logo' + (scheme === 'electric' ? '' : '-' + scheme) + '.svg');
+            if (file !== icon.getAttribute('href')) {
+                icon.setAttribute('href', file);
             }
         });
         var canvas = getComputedStyle(document.body).backgroundColor;
@@ -121,7 +129,7 @@
             return root.dataset.look ? root.dataset.look === 'night' : systemDark.matches;
         },
         scheme: function () {
-            return { redgreen: 'electric', blueyellow: 'coral' }[root.dataset.vision] || root.dataset.scheme || 'lime';
+            return { redgreen: 'electric', blueyellow: 'coral' }[root.dataset.vision] || root.dataset.scheme || 'electric';
         },
         set: change,   // set({ text: '130' }); an empty value goes back to the default
         reset: function () {

@@ -8,8 +8,8 @@
                   normals (the direction each bit of surface faces).
      2. Shaders   the vertex shader turns the knot and adds perspective. The
                   fragment shader colors each pixel from its normal. Night has
-                  a dark body with lime edges; Daylight has chrome that
-                  reflects a pale sky and a vermilion horizon. Switching looks
+                  a dark body with glowing edges; Daylight has chrome that
+                  reflects a pale sky and a colored horizon. Switching looks
                   fades from one to the other.
      3. Running   one frame per screen refresh, only while the knot is on
                   screen and the tab is visible.
@@ -81,7 +81,7 @@ const COLORS = {
 };
 const PARTS = Object.keys(COLORS.lime);
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-const palette = (scheme) => PARTS.flatMap((part) => rgb((COLORS[scheme] || COLORS.lime)[part]));
+const palette = (scheme) => PARTS.flatMap((part) => rgb((COLORS[scheme] || COLORS.electric)[part]));
 
 const VERTEX = `
 attribute vec3 position;

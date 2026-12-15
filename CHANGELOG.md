@@ -10,7 +10,7 @@ Changes to the portfolio site, newest first.
 - Added a floating glass navigation bar (`js/glass.js`), page-to-page transitions and a knot icon in place of the old logo.
 - Revised the home page: a 3D knot (`js/knot.js`), a work list led by Breakaway, and shorter About and Contact sections. About says I graduated.
 - Revised the Projects page, the coursework list and the styles of the lab pages. The lab pages' HTML is unchanged.
-- Added two color schemes, Electric and Coral, next to the original Lime. Each has a Daylight and a Night version.
+- Added two more color schemes. Electric (black and blue) is the default; Lime and Coral are options. Each has a Daylight and a Night version, and the icon in the browser tab changes with the scheme.
 - Added full motion: project cards that tilt in 3D (`js/cards.js`), a knot that leans toward the pointer, and sections that settle into place while scrolling.
 - Added the puck shot on the Breakaway card, animated and rendered in Blender (`blender/breakaway_net.py`, packed by `blender/pack_frames.py` into `images/breakaway/`).
 - Replaced Inter with Instrument Sans, Sora and Unbounded, served from `vendor/`.
