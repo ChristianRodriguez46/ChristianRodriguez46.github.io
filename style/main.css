@@ -212,12 +212,15 @@ html {
     /* Keeps anchor targets from hiding under the sticky bar */
     scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + 20px);
     -webkit-text-size-adjust: 100%;
+    /* Text sizes are in rem, so they follow the browser's font size setting.
+       Large titles are in px and vw: they are big already, and would not fit
+       a phone if they grew too. */
 }
 
 body {
     min-height: 100vh;
     font-family: var(--font-text);
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.47059;
     font-weight: 400;
     color: var(--ink);
@@ -275,12 +278,12 @@ main:focus {
 /* First Tab press on any page reveals this link */
 .skip-link {
     position: absolute;
-    top: -80px;
+    top: -8rem;
     left: 50%;
     z-index: 1000;
     transform: translateX(-50%);
     padding: 10px 20px;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--on-action);
     background: var(--action);
     border-radius: var(--radius-pill);
@@ -308,7 +311,7 @@ main:focus {
     justify-content: center;
     min-height: 48px;
     padding: 10px 24px;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.2;
     color: var(--on-action);
@@ -342,7 +345,7 @@ main:focus {
     &.button--small {
         min-height: 40px;
         padding: 7px 17px;
-        font-size: 15px;
+        font-size: 0.9375rem;
     }
 }
 
@@ -516,7 +519,7 @@ main:focus {
 
     & .globalnav__name {
         font-family: var(--font-display);
-        font-size: 17px;
+        font-size: min(1.0625rem, 19px);
         font-weight: 600;
         letter-spacing: -0.02em;
         white-space: nowrap;
@@ -538,7 +541,7 @@ main:focus {
             align-items: center;
             min-height: 40px;
             padding: 0 14px;
-            font-size: 15px;
+            font-size: min(0.9375rem, 17px);
             font-weight: 500;
             color: var(--ink);
             border-radius: var(--radius-pill);
@@ -562,7 +565,7 @@ main:focus {
         align-items: center;
         min-height: 40px;
         padding: 0 16px;
-        font-size: 15px;
+        font-size: min(0.9375rem, 17px);
         font-weight: 600;
         white-space: nowrap;
         color: var(--ink);
@@ -610,6 +613,23 @@ main:focus {
     /* Two-bar menu button, only shown on small screens */
     & .globalnav__toggle {
         display: none;
+    }
+
+    /* Small tablets: just enough room for the full bar */
+    @media (min-width: 834px) and (max-width: 979px) {
+        & .globalnav__links a {
+            padding: 0 9px;
+            font-size: 15px;
+        }
+
+        & .globalnav__name {
+            font-size: 16px;
+        }
+
+        & .globalnav__cv {
+            padding: 0 12px;
+            font-size: 15px;
+        }
     }
 
     @media (max-width: 833px) {
@@ -687,7 +707,7 @@ main:focus {
                 min-height: 64px;
                 padding: 0;
                 font-family: var(--font-display);
-                font-size: 28px;
+                font-size: 1.75rem;
                 font-weight: 600;
                 letter-spacing: -0.025em;
                 border-radius: 0;
@@ -703,7 +723,7 @@ main:focus {
         & .globalnav__cv {
             justify-content: center;
             min-height: 52px;
-            font-size: 17px;
+            font-size: 1.0625rem;
         }
     }
 
@@ -713,7 +733,7 @@ main:focus {
         }
 
         & .globalnav__name {
-            font-size: 15px;
+            font-size: 0.9375rem;
         }
     }
 }
@@ -780,7 +800,7 @@ main:focus {
     & .intro__lede {
         max-width: 24em;
         margin-top: 20px;
-        font-size: clamp(19px, 1.8vw, 22px);
+        font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
         line-height: 1.45;
         text-wrap: pretty;
     }
@@ -822,7 +842,7 @@ main:focus {
         border-radius: 26px;
 
         & p {
-            font-size: 16px;
+            font-size: 1rem;
             line-height: 1.45;
         }
 
@@ -927,7 +947,7 @@ main:focus {
 
     & .showcase__title {
         font-family: var(--font-display);
-        font-size: clamp(32px, 3.6vw, 44px);
+        font-size: clamp(2rem, 3.6vw, 2.75rem);
         font-weight: 600;
         line-height: 1.1;
     }
@@ -991,7 +1011,7 @@ main:focus {
 
     & .row__title {
         font-family: var(--font-display);
-        font-size: clamp(28px, 3.2vw, 40px);
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
         font-weight: 600;
         line-height: 1.1;
     }
@@ -1048,7 +1068,7 @@ main:focus {
 
     & .profile__text p {
         max-width: 34em;
-        font-size: clamp(18px, 1.6vw, 20px);
+        font-size: clamp(1.125rem, 1.6vw, 1.25rem);
         line-height: 1.55;
         text-wrap: pretty;
 
@@ -1125,7 +1145,7 @@ main:focus {
     & .hero__lede {
         max-width: 32em;
         margin-top: 16px;
-        font-size: clamp(19px, 1.8vw, 22px);
+        font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
         line-height: 1.45;
         color: var(--ink-2);
         text-wrap: pretty;
@@ -1206,7 +1226,7 @@ main:focus {
         height: clamp(52px, 7vw, 72px);
         padding-bottom: 8px;
         font-family: var(--font-display);
-        font-size: clamp(28px, 4.2vw, 44px);
+        font-size: clamp(1.75rem, 4.2vw, 2.75rem);
         font-weight: 600;
         line-height: 1;
         border-bottom: 3px solid var(--ink);
@@ -1222,7 +1242,7 @@ main:focus {
 /* ---------- 6. Footer ---------- */
 .footer {
     padding: 0 var(--gutter) 32px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--ink-2);
 
     & .footer__inner {
