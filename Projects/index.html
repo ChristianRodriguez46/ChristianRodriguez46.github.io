@@ -1,31 +1,22 @@
 <!DOCTYPE html>
 <!-- =============================================================
    Projects/index.html
-   The Projects page: one tile for each personal project.
+   The Projects page: one panel for each personal project.
 
-   Look and feel: the site's own (style/main.css). It uses the same
-   navigation, hero, tiles and footer as the homepage, so it follows
-   the visitor's light or dark system setting.
+   It uses the same navigation, panels and footer as the home page, so it
+   follows the Daylight or Night look. All styles are in style/main.css.
 
    Sections in this file
-     1. Head          title, icons, stylesheet (no anime.js)
+     1. Head          title, icons, stylesheet
      2. Navigation    same on every page; "Projects" is the current page
-     3. Hero          heading and one line
-     4. Project tiles Breakaway (rink drawing) and Hangman (letter slots)
+     3. Page heading  heading and one line
+     4. Projects      Breakaway and Hangman
      5. Footer
-     6. Script        js/main.js runs the mobile menu
+     6. Script        js/main.js runs the menu and the look switch
 
-   To add a project: copy one <li> tile, change its text and links,
-   and give it a unique id for aria-labelledby.
-
-   Troubleshooting
-   - The menu button does nothing on a phone: js/main.js did not load.
-     Check that the script path below is ../js/main.js.
-   - The page is unstyled: check that the stylesheet path is
-     ../style/main.css (this page is one folder below the site root).
-   - The Hangman letters stay blank: that animation needs anime.js,
-     which this page does not load on purpose. The tile still reads
-     correctly with the blanks.
+   To add a project: copy one "showcase" article, change its text
+   and links, and give its heading a unique id for aria-labelledby. Add
+   "showcase--flip" to every second one to put the picture on the right.
    ============================================================= -->
 <html lang="en">
 
@@ -83,70 +74,58 @@
 
     <main id="main" role="main" tabindex="-1">
 
-        <!-- ========= HERO ========= -->
-        <section class="hero hero--compact" role="region" aria-labelledby="projects-title">
-            <h1 class="hero__title" id="projects-title">Projects</h1>
-            <p class="hero__lede">Games I've built outside of class, in plain HTML, CSS and JavaScript.</p>
+        <!-- ========= PAGE HEADING ========= -->
+        <section class="pagehead" role="region" aria-labelledby="projects-title">
+            <h1 class="pagehead__title" id="projects-title" data-animate>Projects</h1>
+            <p class="pagehead__lede" data-animate>Games I've built outside of class, in plain HTML, CSS and JavaScript.</p>
         </section>
 
-        <!-- ========= PROJECT TILES ========= -->
-        <section class="tiles" role="region" aria-label="Projects">
-            <ul class="tiles__grid" role="list">
+        <!-- ========= PROJECTS ========= -->
+        <section class="projects" role="region" aria-label="Projects">
 
-                <li>
-                    <article class="tile" role="article" aria-labelledby="tile-breakaway">
-                        <h2 class="tile__title" id="tile-breakaway">Breakaway</h2>
-                        <p class="tile__lede">A top-down hockey shootout against an AI goalie, drawn with JavaScript and Canvas.</p>
-                        <div class="tile__actions">
-                            <a class="button" href="./Breakaway/">Play Breakaway</a>
-                            <a class="link-chevron"
-                                href="https://github.com/ChristianRodriguez46/Breakaway">View
-                                code</a>
-                            <a class="link-chevron" href="./Breakaway/about.html">About this project</a>
-                        </div>
-                        <!-- Decorative: one end of a rink; keeps its ice colors in both themes (see main.css) -->
-                        <div class="tile__art" aria-hidden="true">
-                            <svg class="rink-art" viewBox="0 0 360 230" aria-hidden="true" focusable="false">
-                                <rect class="rink-art__ice" x="3" y="3" width="354" height="224" rx="48"/>
-                                <path class="rink-art__crease" d="M142 60 A38 38 0 0 0 218 60 Z"/>
-                                <circle class="rink-art__circle" cx="88" cy="128" r="30"/>
-                                <circle class="rink-art__circle" cx="272" cy="128" r="30"/>
-                                <circle class="rink-art__dot" cx="88" cy="128" r="5"/>
-                                <circle class="rink-art__dot" cx="272" cy="128" r="5"/>
-                                <line class="rink-art__goal-line" x1="4" y1="60" x2="356" y2="60"/>
-                                <rect class="rink-art__net" x="158" y="38" width="44" height="22" rx="3"/>
-                                <line class="rink-art__blue-line" x1="4" y1="192" x2="356" y2="192"/>
-                            </svg>
-                        </div>
-                    </article>
-                </li>
+            <article class="showcase" aria-labelledby="tile-breakaway">
+                <div class="showcase__art" aria-hidden="true">
+                    <svg class="rink-art" viewBox="0 0 360 230" focusable="false">
+                        <rect class="rink-art__ice" x="3" y="3" width="354" height="224" rx="48"/>
+                        <path class="rink-art__crease" d="M142 60 A38 38 0 0 0 218 60 Z"/>
+                        <circle class="rink-art__circle" cx="88" cy="128" r="30"/>
+                        <circle class="rink-art__circle" cx="272" cy="128" r="30"/>
+                        <circle class="rink-art__dot" cx="88" cy="128" r="5"/>
+                        <circle class="rink-art__dot" cx="272" cy="128" r="5"/>
+                        <line class="rink-art__goal-line" x1="4" y1="60" x2="356" y2="60"/>
+                        <rect class="rink-art__net" x="158" y="38" width="44" height="22" rx="3"/>
+                        <line class="rink-art__blue-line" x1="4" y1="192" x2="356" y2="192"/>
+                    </svg>
+                </div>
+                <div class="showcase__text">
+                    <h2 class="showcase__title" id="tile-breakaway">Breakaway</h2>
+                    <p>A hockey shootout against an AI goalie that gets harder each round. Built with plain JavaScript
+                        and Canvas, with keyboard and touch controls.</p>
+                    <div class="actions">
+                        <a class="button" href="./Breakaway/">Play Breakaway</a>
+                        <a class="link-arrow" href="./Breakaway/about.html">About this project</a>
+                        <a class="link-arrow" href="https://github.com/ChristianRodriguez46/Breakaway">View code</a>
+                    </div>
+                </div>
+            </article>
 
-                <li>
-                    <article class="tile" role="article" aria-labelledby="tile-hangman">
-                        <h2 class="tile__title" id="tile-hangman">Hangman</h2>
-                        <p class="tile__lede">A word-guessing game built with HTML, CSS and JavaScript.</p>
-                        <div class="tile__actions">
-                            <a class="button" href="./Hangman/">Play Hangman</a>
-                            <a class="link-chevron"
-                                href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Projects/Hangman">View
-                                code</a>
-                        </div>
-                        <!-- Decorative: letter slots, two still blank -->
-                        <div class="tile__art" aria-hidden="true">
-                            <ul class="word-slots">
-                                <li>H</li>
-                                <li class="is-blank" data-letter="A"></li>
-                                <li>N</li>
-                                <li>G</li>
-                                <li>M</li>
-                                <li class="is-blank" data-letter="A"></li>
-                                <li>N</li>
-                            </ul>
-                        </div>
-                    </article>
-                </li>
+            <article class="showcase showcase--flip" aria-labelledby="tile-hangman">
+                <div class="showcase__art" aria-hidden="true">
+                    <ul class="word-slots">
+                        <li>H</li><li class="is-found">A</li><li>N</li><li>G</li><li>M</li><li class="is-found">A</li><li>N</li>
+                    </ul>
+                </div>
+                <div class="showcase__text">
+                    <h2 class="showcase__title" id="tile-hangman">Hangman</h2>
+                    <p>A word-guessing game. Pick letters and find the word before the drawing is finished.</p>
+                    <div class="actions">
+                        <a class="button" href="./Hangman/">Play Hangman</a>
+                        <a class="link-arrow"
+                            href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Projects/Hangman">View code</a>
+                    </div>
+                </div>
+            </article>
 
-            </ul>
         </section>
     </main>
 

@@ -16,8 +16,8 @@
      2. Base elements and accessibility helpers
      3. Buttons and links
      4. Glass panels, navigation bar, mobile menu, page transitions
-     5. Home page: intro with the 3D knot, work, about, contact; then the
-        tiles of the Projects page
+     5. Home page (intro with the 3D knot, work, about, contact) and
+        Projects page
      6. Footer
      7. Motion preferences, high-contrast mode
 
@@ -982,7 +982,8 @@ main:focus {
     }
 }
 
-.about {
+/* About (called .profile because Breakaway's own page uses .about) */
+.profile {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: clamp(20px, 3vw, 32px) clamp(32px, 6vw, 88px);
@@ -991,7 +992,7 @@ main:focus {
         grid-column: 1 / -1;
     }
 
-    & .about__text p {
+    & .profile__text p {
         max-width: 34em;
         font-size: clamp(18px, 1.6vw, 20px);
         line-height: 1.55;
@@ -1002,7 +1003,7 @@ main:focus {
         }
     }
 
-    & .about__tools div {
+    & .profile__tools div {
         padding: 14px 0;
         border-top: 1px solid var(--hairline);
     }
@@ -1049,49 +1050,72 @@ main:focus {
 
 
 
-/* Hero: app-style logo, name and intro */
+/* Heading at the top of the Projects page. Breakaway's "About" page, which
+   lives in its own repo, uses the .hero names for the same thing. */
+.pagehead,
 .hero {
-    padding: clamp(64px, 11vw, 136px) var(--gutter) clamp(56px, 8vw, 104px);
-    text-align: center;
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 92px) 0 clamp(28px, 4vw, 44px);
 
-    & .hero__icon {
-        width: clamp(92px, 11vw, 128px);
-        height: auto; /* keeps it square; the HTML height attribute would stretch it */
-        aspect-ratio: 1;
-        margin: 0 auto 32px;
-        /* soft blue and pink glow around the transparent logo */
-        filter: drop-shadow(0 10px 22px rgb(41 151 255 / 0.28)) drop-shadow(0 4px 12px rgb(201 0 255 / 0.18));
-    }
-
+    & .pagehead__title,
     & .hero__title {
-        font-family: var(--font-display);
-        font-size: clamp(44px, 8vw, 80px);
-        font-weight: 600;
-        line-height: 1.05;
-        text-wrap: balance;
+        font-family: var(--font-title);
+        font-size: calc(clamp(44px, 7.4vw, 96px) * var(--title-scale));
+        font-weight: var(--title-weight);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
     }
 
-    /* Puts the name on its own line */
-    & .hero__name {
-        display: block;
-    }
-
+    & .pagehead__lede,
     & .hero__lede {
         max-width: 32em;
-        margin: 22px auto 0;
-        font-size: clamp(19px, 2.2vw, 24px);
-        line-height: 1.33;
+        margin-top: 16px;
+        font-size: clamp(19px, 1.8vw, 22px);
+        line-height: 1.45;
         color: var(--ink-2);
         text-wrap: pretty;
+    }
+}
+
+.hero {
+    /* lines up with the text column of that page */
+    width: calc(min(760px, 100%) - 2 * var(--gutter));
+    padding-bottom: 0;
+
+    & .hero__title {
+        font-size: calc(clamp(38px, 6vw, 64px) * var(--title-scale));
     }
 
     & .hero__actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
-        gap: 12px 28px;
-        margin-top: 34px;
+        gap: 10px 22px;
+        margin-top: 24px;
+    }
+}
+
+.projects {
+    display: grid;
+    gap: 20px;
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding-bottom: clamp(64px, 9vw, 112px);
+
+    & .showcase {
+        margin-top: 0;
+    }
+}
+
+/* Picture on the right instead of the left */
+.showcase--flip {
+    @media (min-width: 834px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+
+        & .showcase__art {
+            order: 1;
+        }
     }
 }
 
@@ -1114,70 +1138,7 @@ main:focus {
     }
 }
 
-/* Two large tiles, Apple homepage style */
-.tiles {
-    padding: 0 12px;
-
-    & .tiles__grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        max-width: 1440px;
-        margin: 0 auto;
-        list-style: none;
-
-        @media (max-width: 833px) {
-            grid-template-columns: 1fr;
-        }
-    }
-}
-
-.tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    min-height: clamp(480px, 46vw, 600px);
-    padding: clamp(44px, 5.5vw, 60px) 28px 0;
-    overflow: hidden;
-    text-align: center;
-    color: var(--ink);
-    background: var(--canvas-alt);
-    border-radius: var(--radius-tile);
-
-    & .tile__title {
-        font-family: var(--font-display);
-        font-size: clamp(34px, 4.6vw, 48px);
-        font-weight: 600;
-        line-height: 1.08;
-    }
-
-    & .tile__lede {
-        max-width: 24em;
-        margin-top: 10px;
-        font-size: clamp(19px, 2vw, 21px);
-        line-height: 1.38;
-        color: var(--ink-2);
-    }
-
-    & .tile__actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 4px 26px;
-        margin-top: 22px;
-    }
-
-    /* Decorative picture at the bottom of each tile */
-    & .tile__art {
-        width: 100%;
-        margin-block: auto;
-        padding: 40px 0 52px;
-    }
-}
-
-/* Hangman tile art: letter slots; main.js fills in the blanks */
+/* Hangman picture: the word, with the guessed letters in the accent color */
 .word-slots {
     display: flex;
     justify-content: center;
@@ -1197,19 +1158,13 @@ main:focus {
         border-bottom: 3px solid var(--ink);
     }
 
-    /* A slot that is still blank */
-    & .is-blank {
-        border-bottom-color: var(--action);
+    & .is-found {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
     }
 }
 
-/* Compact hero: a heading and one line, no logo or buttons (Projects page) */
-.hero--compact {
-    padding-top: clamp(48px, 7vw, 88px);
-    padding-bottom: clamp(32px, 5vw, 56px);
-}
-
-/* Breakaway tile art: one end of a hockey rink, drawn in the HTML as an
+/* Breakaway picture: one end of a hockey rink, drawn in the HTML as an
    inline SVG. Like a photo of a rink, it keeps the same ice colors in
    light and dark mode on purpose, so these are fixed colors and not
    theme tokens. Every color lives in the variables below. */
@@ -1267,13 +1222,12 @@ main:focus {
     }
 }
 
+
 /* ---------- 6. Footer ---------- */
 .footer {
-    padding: 18px var(--gutter) 28px;
-    font-size: 12px;
-    line-height: 1.33;
+    padding: 0 var(--gutter) 32px;
+    font-size: 15px;
     color: var(--ink-2);
-    background: var(--canvas-alt);
 
     & .footer__inner {
         display: flex;
@@ -1290,20 +1244,18 @@ main:focus {
     & .footer__links {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 20px;
+        gap: 0 22px;
         list-style: none;
 
         & a {
-            color: var(--ink);
-            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--ink-2);
 
-            &:hover {
-                opacity: 1;
-            }
-
+            &:hover,
             &[aria-current="page"] {
-                opacity: 1;
-                font-weight: 600;
+                color: var(--ink);
             }
         }
     }
@@ -1329,7 +1281,6 @@ main:focus {
 @media (forced-colors: active) {
     .button,
     .showcase,
-    .tile,
     .labs .lab {
         border: 1px solid CanvasText;
     }
