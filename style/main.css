@@ -1265,6 +1265,109 @@ main:focus {
     }
 }
 
+/* A screenshot in a panel: show its top left corner */
+.showcase .showcase__art--page img {
+    object-position: 0 0;
+}
+
+/* Project pages, such as Projects/capk-directory/ */
+.project {
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding-bottom: clamp(44px, 6vw, 76px);
+
+    & h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.625rem, 3vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+
+    & dt,
+    & strong {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    & .project__facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 20px 32px;
+        padding: 24px 0;
+        border-block: 1px solid var(--hairline);
+    }
+
+    & dd {
+        color: var(--ink-2);
+        text-wrap: pretty;
+    }
+
+    /* Heading on the left, text on the right; stacked on phones */
+    & .project__part {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 16px 32px;
+        margin-top: clamp(44px, 6vw, 76px);
+
+        & > :not(h2) {
+            grid-column: 2;
+            max-width: 42rem;
+        }
+
+        & > p {
+            color: var(--ink-2);
+            text-wrap: pretty;
+        }
+    }
+
+    & .project__list,
+    & .project__team {
+        display: grid;
+        gap: 18px;
+        list-style: none;
+        color: var(--ink-2);
+    }
+
+    & .project__part--wide > .project__screens {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-column: 1 / -1;
+        gap: 28px 24px;
+        max-width: none;
+        margin-top: 12px;
+    }
+
+    & figure {
+        margin: 0;
+    }
+
+    & figure :is(img, video) {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-card);
+    }
+
+    & figcaption {
+        margin-top: 10px;
+        font-size: 0.9375rem;
+        color: var(--ink-2);
+    }
+
+    @media (max-width: 833px) {
+        & .project__part,
+        & .project__part--wide > .project__screens {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        & .project__part > :not(h2) {
+            grid-column: 1;
+        }
+    }
+}
+
 /* Entrance: the main lines of a page rise into place once. They start
    mostly visible, so nothing is ever hidden if a script or style is slow. */
 [data-animate] {

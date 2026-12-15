@@ -121,6 +121,7 @@ What the repository contains:
     ├── Projects
     │   ├── Breakaway   (git submodule: ChristianRodriguez46/Breakaway)
     │   ├── Hangman
+    │   ├── capk-directory   (case study of my senior project)
     │   └── index.html
     ├── README.md
     ├── blender
@@ -129,6 +130,7 @@ What the repository contains:
     ├── images
     │   ├── apple-touch-icon.png
     │   ├── breakaway          (still and frames for each color scheme)
+    │   ├── capk-directory     (senior project screenshots, sample data only)
     │   ├── logo-coral.svg
     │   ├── logo-lime.svg
     │   ├── logo.png

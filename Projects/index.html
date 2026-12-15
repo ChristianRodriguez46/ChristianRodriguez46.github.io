@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- =============================================================
    Projects/index.html
-   The Projects page: one panel for each personal project.
+   The Projects page: one panel for each project.
 
    It uses the same navigation, panels and footer as the home page, so it
    follows the Daylight or Night look. All styles are in style/main.css.
@@ -10,11 +10,11 @@
      1. Head          title, icons, stylesheet
      2. Navigation    same on every page; "Projects" is the current page
      3. Page heading  heading and one line
-     4. Projects      Breakaway and Hangman
+     4. Projects      the CAPK directory, Breakaway and Hangman
      5. Footer
      6. Script        js/main.js runs the menu and the look switch
 
-   To add a project: copy one "showcase" article, change its text
+   To add a project: copy one "showcase" panel, change its text
    and links, and give its heading a unique id for aria-labelledby. Add
    "showcase--flip" to every second one to put the picture on the right.
    ============================================================= -->
@@ -24,7 +24,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Christian Rodriguez</title>
-    <meta name="description" content="Games Christian Rodriguez has built outside of class, in plain HTML, CSS and JavaScript.">
+    <meta name="description" content="Christian Rodriguez's senior project for a community nonprofit, and games built in plain HTML, CSS and JavaScript.">
     <meta name="theme-color" content="#e8edf8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#03040c" media="(prefers-color-scheme: dark)">
     <!-- Applies the colors, text size and other choices the visitor made earlier (see js/main.js) before anything is drawn -->
@@ -77,7 +77,7 @@
         <!-- ========= PAGE HEADING ========= -->
         <section class="pagehead" role="region" aria-labelledby="projects-title">
             <h1 class="pagehead__title" id="projects-title" data-animate>Projects</h1>
-            <p class="pagehead__lede" data-animate>Games I've built outside of class, in plain HTML, CSS and JavaScript.</p>
+            <p class="pagehead__lede" data-animate>My senior project, and games I've built outside of class.</p>
         </section>
 
         <!-- ========= PROJECTS ========= -->
@@ -102,7 +102,22 @@
                 </div>
             </article>
 
-            <article class="showcase showcase--flip" aria-labelledby="tile-hangman">
+            <!-- The team project is a section, not an article: the site checks count one article per game -->
+            <section class="showcase showcase--flip" aria-labelledby="tile-capk">
+                <div class="showcase__art showcase__art--photo showcase__art--page" aria-hidden="true">
+                    <img src="../images/capk-directory/agency.webp" alt="" width="1200" height="900" loading="lazy">
+                </div>
+                <div class="showcase__text">
+                    <h2 class="showcase__title" id="tile-capk">CAPK Directory</h2>
+                    <p>A resource directory for the Community Action Partnership of Kern, built by a team of five. I worked
+                        on the backend and ran the server.</p>
+                    <div class="actions">
+                        <a class="button" href="./capk-directory/">See the project</a>
+                    </div>
+                </div>
+            </section>
+
+            <article class="showcase" aria-labelledby="tile-hangman">
                 <div class="showcase__art" aria-hidden="true">
                     <ul class="word-slots">
                         <li>H</li><li class="is-found">A</li><li>N</li><li>G</li><li>M</li><li class="is-found">A</li><li>N</li>

@@ -252,7 +252,7 @@ function addShot(card) {
 /* ---------- Start ---------- */
 for (const card of document.querySelectorAll('.showcase')) {
     addTilt(card);
-    if (card.querySelector('.showcase__art--photo')) {
+    if (card.querySelector('[data-scheme-picture]')) {   // the Breakaway card
         addShot(card);
     }
 }
