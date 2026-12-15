@@ -3,8 +3,10 @@
    Projects/capk-directory/index.html
    Case study of my senior project, the CAPK Resource Directory.
 
-   The code is private and the deployed site holds real listings and
-   may not stay online, so this page links to neither. Every screenshot comes from a local copy filled with
+   The code is private and the deployed site may not stay online.
+   The link to it is hidden and shows only while that site answers
+   (js/live-link.js). If the site moves, change both addresses on the link;
+   if it is gone for good, delete the link. Every screenshot comes from a local copy filled with
    made-up sample data. Do not add screenshots with real listings or accounts.
 
    To use a video in place of a screenshot, record it from the same sample
@@ -83,6 +85,10 @@
             <p class="pagehead__lede" data-animate>A site that helps Kern County residents find food programs, with portals
                 where partner agencies and staff keep the listings up to date. My senior project, built with four
                 teammates for the Community Action Partnership of Kern (CAPK).</p>
+            <p class="actions" data-animate>
+                <a class="button" href="#capk-screens">See the screens</a>
+                <a class="link-arrow" href="https://120580.xyz/" data-live-check="https://120580.xyz/css/state_field.css" hidden>Visit the live site</a>
+            </p>
         </section>
 
         <div class="project">
@@ -194,6 +200,8 @@
 
     <!-- main.js runs the mobile menu (it works without anime.js) -->
     <script src="../../js/main.js" defer></script>
+    <!-- Shows the live site link only while that site is up -->
+    <script src="../../js/live-link.js" defer></script>
 </body>
 
 </html>

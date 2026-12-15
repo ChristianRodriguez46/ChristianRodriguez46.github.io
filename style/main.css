@@ -1270,6 +1270,15 @@ main:focus {
     object-position: 0 0;
 }
 
+/* A link that waits for js/live-link.js */
+[data-live-check][hidden] {
+    display: none;
+}
+
+.pagehead .actions {
+    margin-top: 24px;
+}
+
 /* Project pages, such as Projects/capk-directory/ */
 .project {
     width: min(var(--content), 100% - 2 * var(--gutter));

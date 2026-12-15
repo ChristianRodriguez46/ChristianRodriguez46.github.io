@@ -141,6 +141,7 @@ What the repository contains:
     │   ├── display.js
     │   ├── glass.js
     │   ├── knot.js
+    │   ├── live-link.js
     │   └── main.js
     ├── resume
     │   └── Christian_Rodriguez_Resume.pdf
@@ -1152,6 +1153,10 @@ What the repository contains:
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/knot.js'>knot.js</a></b></td>
 					<td style='padding: 8px;'>- Draws the turning 3D knot on the homepage with WebGL. Pauses off screen and holds still when motion is off.</td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/live-link.js'>live-link.js</a></b></td>
+					<td style='padding: 8px;'>- Shows the link to the CAPK Resource Directory only while that site is up.</td>
 				</tr>
 			</table>
 		</blockquote>
