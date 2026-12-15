@@ -2,17 +2,17 @@
    style/main.css
    Site-wide styles for christianrodriguez46.github.io
 
-   Look and feel: modeled on Apple's web design. System San Francisco
-   type (Inter on non-Apple devices), white and light-gray backgrounds,
-   a frosted navigation bar, rounded tiles and blue pill buttons. A dark
-   theme follows the visitor's system setting.
+   Look and feel: two looks on one set of rules. Daylight is light with a
+   vermilion accent; Night is dark with a lime accent. Both share the same
+   layout, glass navigation and rounded shapes. The visitor's system setting
+   picks one, and the switch in the navigation changes it.
 
    This file uses native CSS nesting (supported in current Chrome,
    Edge, Safari and Firefox). A nested "&" means "this same element":
        .button { &:hover { ... } }   is the same as   .button:hover { ... }
 
    Sections in this file
-     1. Design tokens (colors, type, sizes) + dark theme
+     1. Design tokens (fonts, colors, sizes) for both looks
      2. Base elements and accessibility helpers
      3. Buttons and links
      4. Global navigation bar: logo and name, links, CV button, mobile menu
@@ -22,8 +22,8 @@
      7. Motion preferences, high-contrast mode
 
    Troubleshooting
-   - A color looks wrong in dark mode: change the matching variable in
-     the dark-theme block in section 1, not the component itself.
+   - A color looks wrong in one look: each color is light-dark(day, night)
+     in section 1. Change that side there, not in the component.
    - Text is invisible right after load: the hero starts hidden while
      anime.js plays its intro (section 5, "Entrance"). If the intro never
      runs, a fallback shows it after 2.5 seconds; check the browser
@@ -32,104 +32,141 @@
 
 
 /* ---------- 1. Design tokens ---------- */
-/* Inter, served from this site (vendor/inter/, SIL Open Font License 1.1)
-   so no page asks another server for its font. One file covers every
-   weight from 100 to 900 for Latin text. Browsers only download it on
-   devices that lack the system fonts listed first in --font-text. */
+/* Three typefaces, all served from this site (vendor/, SIL Open Font
+   License 1.1), so no page asks another server for a font:
+     Instrument Sans   body text
+     Sora              headings
+     Unbounded         big titles in the Night look only
+   Each file holds every weight for Latin text. */
 @font-face {
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 100 900;
+    font-family: "Instrument Sans";
+    font-weight: 400 700;
     font-display: swap;
-    src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    src: url("../vendor/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2");
 }
 
+@font-face {
+    font-family: "Sora";
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("../vendor/sora/sora-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Unbounded";
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("../vendor/unbounded/unbounded-latin-wght-normal.woff2") format("woff2");
+}
+
+/* The site has two looks: Daylight (light) and Night (dark). Each color is
+   written once as light-dark(daylight, night), and color-scheme picks the
+   side. By default the visitor's system setting decides. The look switch in
+   the navigation overrides it by setting data-look on <html> (main.js).
+
+   Browsers from before May 2024 don't know light-dark(). They get the plain
+   Daylight values in the first block and no switch. */
 :root {
     color-scheme: light dark;
 
-    /* Type: San Francisco on Apple devices, Inter (the @font-face above)
-       elsewhere, then common system fallbacks. */
-    --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
-    /* Commands and code (the Linux answers page) */
+    --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-display: "Sora", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    /* Home page and page titles. Unbounded is much wider than Sora, so Night
+       also scales those titles down. */
+    --font-title: var(--font-display);
+    --title-scale: 1;
+    --title-weight: 600;
+    /* Commands and code */
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
     /* Surfaces */
-    --canvas: #ffffff;
-    --canvas-alt: #f5f5f7;
-    --card: #ffffff;
-    --card-inner: #f5f5f7;
-    --fill: #e8e8ed;
-    --fill-hover: #dcdce1;
-    --hairline: #d2d2d7;
+    --canvas: #eceee9;
+    --canvas-alt: #e2e5de;
+    --card: #f8f9f6;
+    --card-inner: #eceee9;
+    --fill: #dcdfd7;
+    --hairline: #c6cac0;
 
     /* Text */
-    --ink: #1d1d1f;
-    --ink-2: #6e6e73;
+    --ink: #0e100d;
+    --ink-2: #555a52;
 
     /* Actions */
-    --blue: #0071e3;
-    --blue-hover: #0077ed;
-    --link: #0066cc;
-    --on-blue: #ffffff;
+    --action: #0e100d;
+    --action-hover: #b83208;
+    --on-action: #ffffff;
+    --accent: #b83208;
+    --link: #a82d06;
 
-    /* The one high-contrast tile on the homepage (black in light mode,
-       light gray in dark mode) */
-    --contrast: #000000;
-    --contrast-ink: #f5f5f7;
-    --contrast-ink-2: #a1a1a6;
-    --contrast-link: #2997ff;
-    --contrast-chip: rgb(255 255 255 / 0.1);
+    /* Glass: navigation bar, course bar and the card on the home page */
+    --glass: rgb(248 249 246 / 0.66);
+    --glass-rim: rgb(255 255 255 / 0.95);
+    --glass-rim-2: rgb(14 16 13 / 0.08);
+    --glass-shadow: 0 10px 30px -14px rgb(14 16 13 / 0.35);
 
-    /* Frosted navigation */
-    --nav-bg: rgb(255 255 255 / 0.72);
-    --nav-ink: #1d1d1f;
-
-    /* Keyboard focus ring. Solid, not see-through: a ring has to stand out
-       3:1 from whatever it sits on (WCAG 1.4.11). This blue does on every
-       light surface and on the black tile and terminal. */
-    --focus: #0071e3;
+    /* Keyboard focus ring. Solid, not see-through: it has to stand out 3:1
+       from whatever it sits on (WCAG 1.4.11). */
+    --focus: #b83208;
 
     /* Sizes */
     --nav-h: 52px;
     --localnav-h: 52px;
     --radius-tile: 28px;
     --radius-card: 18px;
-    --radius-pill: 980px;
-    --gutter: max(22px, 4vw);
-    --content: 980px;
+    --radius-pill: 999px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --content: 1120px;
 
-    /* Apple's standard easing curve */
-    --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
+@supports (color: light-dark(#fff, #000)) {
     :root {
-        --canvas: #000000;
-        --canvas-alt: #161617;
-        --card: #1d1d1f;
-        --card-inner: #2a2a2d;
-        --fill: #2c2c2e;
-        --fill-hover: #3a3a3c;
-        --hairline: #424245;
+        --canvas: light-dark(#eceee9, #0a0c0f);
+        --canvas-alt: light-dark(#e2e5de, #0f1317);
+        --card: light-dark(#f8f9f6, #14181d);
+        --card-inner: light-dark(#eceee9, #1d2228);
+        --fill: light-dark(#dcdfd7, #262c33);
+        --hairline: light-dark(#c6cac0, #2c333b);
 
-        --ink: #f5f5f7;
-        --ink-2: #a1a1a6;
+        --ink: light-dark(#0e100d, #eef1f4);
+        --ink-2: light-dark(#555a52, #a3acb6);
 
-        --link: #2997ff;
+        --action: light-dark(#0e100d, #c8ff3e);
+        --action-hover: light-dark(#b83208, #dcff8a);
+        --on-action: light-dark(#ffffff, #0a0c0f);
+        --accent: light-dark(#b83208, #c8ff3e);
+        --link: light-dark(#a82d06, #c8ff3e);
 
-        /* Lighter ring for dark surfaces; still 3:1 on the light tile */
-        --focus: #0f87ff;
+        --glass: light-dark(rgb(248 249 246 / 0.66), rgb(20 24 29 / 0.58));
+        --glass-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.32));
+        --glass-rim-2: light-dark(rgb(14 16 13 / 0.08), rgb(255 255 255 / 0.1));
+        --glass-shadow: 0 10px 30px -14px light-dark(rgb(14 16 13 / 0.35), rgb(0 0 0 / 0.8));
 
-        --contrast: #f5f5f7;
-        --contrast-ink: #1d1d1f;
-        --contrast-ink-2: #6e6e73;
-        --contrast-link: #0066cc;
-        --contrast-chip: rgb(0 0 0 / 0.06);
+        --focus: light-dark(#b83208, #c8ff3e);
 
-        --nav-bg: rgb(22 22 23 / 0.72);
-        --nav-ink: #f5f5f7;
+        &[data-look="day"] {
+            color-scheme: light;
+        }
+
+        &[data-look="night"] {
+            color-scheme: dark;
+        }
+    }
+
+    /* The wide title font belongs to Night only */
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-look="day"]) {
+            --font-title: "Unbounded", var(--font-display);
+            --title-scale: 0.82;
+            --title-weight: 700;
+        }
+    }
+
+    :root[data-look="night"] {
+        --font-title: "Unbounded", var(--font-display);
+        --title-scale: 0.82;
+        --title-weight: 700;
     }
 }
 
@@ -156,7 +193,6 @@ body {
     font-size: 17px;
     line-height: 1.47059;
     font-weight: 400;
-    letter-spacing: -0.022em;
     color: var(--ink);
     background: var(--canvas);
     -webkit-font-smoothing: antialiased;
@@ -189,6 +225,12 @@ a {
     outline-offset: 2px;
 }
 
+h1,
+h2,
+h3 {
+    letter-spacing: -0.025em;
+}
+
 main:focus {
     outline: none;
 }
@@ -212,8 +254,8 @@ main:focus {
     transform: translateX(-50%);
     padding: 10px 20px;
     font-size: 14px;
-    color: var(--on-blue);
-    background: var(--blue);
+    color: var(--on-action);
+    background: var(--action);
     border-radius: var(--radius-pill);
     transition: top 0.2s var(--ease);
 
@@ -233,15 +275,14 @@ main:focus {
     padding: 11px 22px;
     font-size: 17px;
     line-height: 1.17648;
-    letter-spacing: -0.022em;
-    color: var(--on-blue);
-    background: var(--blue);
+    color: var(--on-action);
+    background: var(--action);
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 
     &:hover {
-        background: var(--blue-hover);
+        background: var(--action-hover);
         text-decoration: none;
     }
 
@@ -249,16 +290,16 @@ main:focus {
         transform: scale(0.98);
     }
 
-    /* Outlined version for a second action next to a blue button */
+    /* Outlined version for a second action next to a solid button */
     &.button--secondary {
         color: var(--link);
         background: transparent;
         border-color: currentColor;
 
         &:hover {
-            color: var(--on-blue);
-            background: var(--blue);
-            border-color: var(--blue);
+            color: var(--on-action);
+            background: var(--action);
+            border-color: var(--action);
         }
     }
 
@@ -266,7 +307,6 @@ main:focus {
         min-height: 34px;
         padding: 7px 15px;
         font-size: 14px;
-        letter-spacing: -0.016em;
     }
 }
 
@@ -311,7 +351,7 @@ main:focus {
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--nav-bg);
+        background: var(--glass);
         backdrop-filter: saturate(180%) blur(20px);
         -webkit-backdrop-filter: saturate(180%) blur(20px);
     }
@@ -332,14 +372,7 @@ main:focus {
     &.globalnav--dark {
         position: fixed;
         inset: 0 0 auto 0;
-        --nav-bg: rgb(22 22 23 / 0.72);
-        --nav-ink: #f5f5f7;
-        --ink: #f5f5f7;
-        --ink-2: #a1a1a6;
-        --canvas: #000000;
-        --fill: #2c2c2e;
-        --hairline: #424245;
-        --link: #2997ff;
+        color-scheme: dark;
     }
 
     & .globalnav__inner {
@@ -360,7 +393,7 @@ main:focus {
         align-items: center;
         gap: 10px;
         margin-right: auto;
-        color: var(--nav-ink);
+        color: var(--ink);
         border-radius: 8px;
 
         &:hover {
@@ -381,7 +414,6 @@ main:focus {
     & .globalnav__name {
         font-size: 15px;
         font-weight: 600;
-        letter-spacing: -0.016em;
         white-space: nowrap;
     }
 
@@ -401,8 +433,7 @@ main:focus {
             display: block;
             padding: 6px 12px;
             font-size: 14px;
-            letter-spacing: -0.016em;
-            color: var(--nav-ink);
+            color: var(--ink);
             border-radius: var(--radius-pill);
             opacity: 0.8;
             transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease);
@@ -422,7 +453,7 @@ main:focus {
         }
     }
 
-    /* CV (PDF): a small blue pill so it stands out */
+    /* CV (PDF): a small solid pill so it stands out */
     & .globalnav__cv {
         display: inline-flex;
         align-items: center;
@@ -430,16 +461,15 @@ main:focus {
         padding: 6px 14px;
         font-size: 14px;
         font-weight: 600;
-        letter-spacing: -0.016em;
         white-space: nowrap;
-        color: var(--on-blue);
-        background: var(--blue);
+        color: var(--on-action);
+        background: var(--action);
         border-radius: var(--radius-pill);
         transition: background-color 0.2s var(--ease);
 
         &:hover {
             text-decoration: none;
-            background: var(--blue-hover);
+            background: var(--action-hover);
         }
 
         /* small "opens elsewhere" arrow, drawn with borders */
@@ -467,7 +497,7 @@ main:focus {
             width: 44px;
             height: 44px;
             margin-right: -12px;
-            color: var(--nav-ink);
+            color: var(--ink);
             background: none;
             border: 0;
             border-radius: 10px;
@@ -530,7 +560,6 @@ main:focus {
                 font-size: 28px;
                 font-weight: 600;
                 line-height: 1.14;
-                letter-spacing: 0.007em;
                 border-radius: 0;
                 opacity: 1;
 
@@ -581,7 +610,6 @@ main:focus {
         font-size: clamp(44px, 8vw, 80px);
         font-weight: 600;
         line-height: 1.05;
-        letter-spacing: -0.015em;
         text-wrap: balance;
     }
 
@@ -595,7 +623,6 @@ main:focus {
         margin: 22px auto 0;
         font-size: clamp(19px, 2.2vw, 24px);
         line-height: 1.33;
-        letter-spacing: 0.009em;
         color: var(--ink-2);
         text-wrap: pretty;
     }
@@ -665,7 +692,6 @@ main:focus {
         font-size: clamp(34px, 4.6vw, 48px);
         font-weight: 600;
         line-height: 1.08;
-        letter-spacing: -0.003em;
     }
 
     & .tile__lede {
@@ -673,7 +699,6 @@ main:focus {
         margin-top: 10px;
         font-size: clamp(19px, 2vw, 21px);
         line-height: 1.38;
-        letter-spacing: 0.011em;
         color: var(--ink-2);
     }
 
@@ -695,15 +720,16 @@ main:focus {
 
     /* Black tile (light gray in dark mode) */
     &.tile--contrast {
-        color: var(--contrast-ink);
-        background: var(--contrast);
+        color: var(--canvas);
+        background: var(--ink);
 
         & .tile__lede {
-            color: var(--contrast-ink-2);
+            color: var(--canvas);
+            opacity: 0.8;
         }
 
         & .link-chevron {
-            color: var(--contrast-link);
+            color: inherit;
         }
     }
 }
@@ -724,8 +750,7 @@ main:focus {
         font-size: 15px;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
-        letter-spacing: -0.01em;
-        background: var(--contrast-chip);
+        background: color-mix(in srgb, var(--canvas) 12%, transparent);
         border-radius: var(--radius-pill);
     }
 }
@@ -752,7 +777,7 @@ main:focus {
 
     /* A slot that is still blank */
     & .is-blank {
-        border-bottom-color: var(--blue);
+        border-bottom-color: var(--action);
     }
 }
 
@@ -770,7 +795,6 @@ main:focus {
         font-size: clamp(34px, 5vw, 48px);
         font-weight: 600;
         line-height: 1.08;
-        letter-spacing: -0.003em;
     }
 
     & .band__body {
@@ -778,7 +802,6 @@ main:focus {
         margin: 20px auto 0;
         font-size: clamp(19px, 2vw, 21px);
         line-height: 1.43;
-        letter-spacing: 0.011em;
         color: var(--ink-2);
         text-wrap: pretty;
     }
@@ -887,7 +910,6 @@ main:focus {
     padding: 18px var(--gutter) 28px;
     font-size: 12px;
     line-height: 1.33;
-    letter-spacing: -0.01em;
     color: var(--ink-2);
     background: var(--canvas-alt);
 
