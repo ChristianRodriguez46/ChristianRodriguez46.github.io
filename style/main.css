@@ -1284,7 +1284,7 @@ main:focus {
 
 /* Full motion: sections settle into place as they scroll into view. They only
    move, they never fade, so the text can always be read. Browsers without
-   scroll-driven animation (Firefox) show them in place. */
+   scroll-driven animation show them in place. */
 @supports (animation-timeline: view()) {
     :root[data-motion="full"] :is(.showcase, .rows li, .profile > *, .section__title) {
         animation: settle linear both;

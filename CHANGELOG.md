@@ -10,8 +10,21 @@ Changes to the portfolio site, newest first.
 - Added a floating glass navigation bar (`js/glass.js`), page-to-page transitions and a knot icon in place of the old logo.
 - Revised the home page: a 3D knot (`js/knot.js`), a work list led by Breakaway, and shorter About and Contact sections. About says I graduated.
 - Revised the Projects page, the coursework list and the styles of the lab pages. The lab pages' HTML is unchanged.
-- Added `images/breakaway-day.webp` and `images/breakaway-night.webp`, rendered with `blender/breakaway_net.py`.
+- Added two color schemes, Electric and Coral, next to the original Lime. Each has a Daylight and a Night version.
+- Added full motion: project cards that tilt in 3D (`js/cards.js`), a knot that leans toward the pointer, and sections that settle into place while scrolling.
+- Added the puck shot on the Breakaway card, animated and rendered in Blender (`blender/breakaway_net.py`, packed by `blender/pack_frames.py` into `images/breakaway/`).
 - Replaced Inter with Instrument Sans, Sora and Unbounded, served from `vendor/`.
+
+### Accessibility
+
+- Added a panel for colors, light or dark, text size, motion, color vision, stronger contrast, underlined links and text spacing (`js/display.js`). It opens from the round button at the bottom right, or from the menu on phones. Choices are saved in `localStorage` under `display`; without one the site follows the device.
+- Revised text sizes from px to rem, so the browser's own font size setting works too.
+- Motion is Full, Reduced or None. A device that asks for reduced motion gets None until the visitor chooses.
+
+### Speed
+
+- A page starts with one still picture of the net, under 50 KB. The puck shot (about 300 KB) downloads only after the pointer has rested on the card for 0.15 seconds.
+- The shot plays once per visit to the card and waits 5 seconds before it can play again. It is skipped on phones, on slow or data-saving connections, with motion set to Reduced or None, and on computers that can't keep up. The limits are at the top of `js/cards.js`.
 
 ### Browser support
 
@@ -20,11 +33,12 @@ Changes to the portfolio site, newest first.
 | Two looks (`light-dark()`) | Chrome and Edge 123, Firefox 120, Safari 17.5 and later | Daylight only, no switch |
 | Glass that bends the page | Chrome, Edge, Opera | Frosted glass |
 | Page-to-page transitions | Chrome and Edge 126, Safari 18.2 and later | Pages open the normal way |
+| Sections that settle while scrolling | Chrome and Edge 115, Safari 26 and later | Sections are simply in place |
 | 3D knot (WebGL) | Every current browser | Empty space; the text is unaffected |
 
 ### Deploy notes
 
-No build step. `build_lab_pages.py` is not in this repository. Before its next run, its template can drop the anime.js tag and the inline script that adds the `js` class, and should gain the one-line look script from the `<head>` of `index.html`. Without that line, a visitor who picked the other look may see a brief flash of their system's look on a lab page.
+No build step. `build_lab_pages.py` is not in this repository. Before its next run, its template can drop the anime.js tag and the inline script that adds the `js` class, and should gain the one-line settings script from the `<head>` of `index.html`. Without that line, a visitor who picked other colors or a larger text size may see a brief flash of the defaults on a lab page.
 
 ## 2026-11-13
 

@@ -83,11 +83,11 @@ What the repository contains:
 | Component | Details |
 | :--- | :--- |
 | **Architecture** | <ul><li>Static site hosted on GitHub Pages</li><li>Separate pages for the homepage, Projects, each project and every coursework lab</li><li>Plain HTML, CSS and JavaScript; no framework and no build step</li></ul> |
-| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Two looks, Daylight and Night: the visitor's system setting picks one and the button in the navigation changes it</li><li>Glass panels that bend the page behind them in Chrome, Edge and Opera, and are frosted in other browsers</li><li>A live 3D knot on the homepage, drawn with WebGL and no libraries</li><li>The same navigation bar on every page</li></ul> |
+| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Two looks, Daylight and Night: the visitor's system setting picks one and the button in the navigation changes it</li><li>Three color schemes: Lime, Electric and Coral</li><li>Project cards that tilt in 3D, with a puck shot rendered in Blender that loads only when it is needed</li><li>Glass panels that bend the page behind them in Chrome, Edge and Opera, and are frosted in other browsers</li><li>A live 3D knot on the homepage, drawn with WebGL and no libraries</li><li>The same navigation bar on every page</li></ul> |
 | **Code quality** | <ul><li>Every file starts with a comment block listing its sections and common problems to check</li><li>Breakaway keeps its game rules in plain modules separate from browser code, with JSDoc types checked by TypeScript</li></ul> |
 | **Documentation** | <ul><li>A README for every course and lab</li><li>Breakaway has docs for its physics, goalie AI, rules and browser code, a decisions document, a changelog and an iteration log</li></ul> |
 | **Testing** | <ul><li>Breakaway has unit, integration and statistics tests in its own repo, plus site checks that read this site's pages, all with Node's built-in test runner</li><li>GitHub Actions runs the site checks here on every push and pull request (<code>.github/workflows/breakaway-tests.yml</code>), and the game's repo runs its own tests</li></ul> |
-| **Accessibility** | <ul><li>Skip links, keyboard navigation and visible focus</li><li>Animations are skipped when the visitor's system has "Reduce motion" turned on</li></ul> |
+| **Accessibility** | <ul><li>Skip links, keyboard navigation and visible focus</li><li>A panel for colors, text size, motion, color vision, contrast, underlined links and text spacing, which remembers each choice</li><li>Animations are skipped when the visitor's system has "Reduce motion" turned on</li></ul> |
 | **Privacy** | <ul><li>No analytics, cookies or tracking</li><li>Breakaway saves only its settings and best scores in the visitor's browser, and nothing is sent anywhere</li></ul> |
 | **Dependencies** | <ul><li>The site has none to install. Its three fonts are served from the <code>vendor/</code> folder, with their licenses in <code>CREDITS.md</code></li><li>Breakaway's <code>package.json</code> lists development tools only (Playwright, ESLint, TypeScript)</li></ul> |
 
@@ -124,15 +124,17 @@ What the repository contains:
     │   └── index.html
     ├── README.md
     ├── blender
-    │   └── breakaway_net.py   (renders the Breakaway pictures)
+    │   ├── breakaway_net.py   (renders the Breakaway puck shot)
+    │   └── pack_frames.py     (packs the frames for the site)
     ├── images
     │   ├── apple-touch-icon.png
-    │   ├── breakaway-day.webp
-    │   ├── breakaway-night.webp
+    │   ├── breakaway          (still and frames for each color scheme)
     │   ├── logo.png
     │   └── logo.svg
     ├── index.html
     ├── js
+    │   ├── cards.js
+    │   ├── display.js
     │   ├── glass.js
     │   ├── knot.js
     │   └── main.js
@@ -1129,7 +1131,15 @@ What the repository contains:
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/main.js'>main.js</a></b></td>
-					<td style='padding: 8px;'>- Adds the look switch and remembers the choice, runs the mobile menu, highlights the section on screen in the navigation and the course bar, and loads <code>glass.js</code>.</td>
+					<td style='padding: 8px;'>- Remembers the visitor's display choices, adds the look switch, runs the mobile menu, highlights the section on screen in the navigation and the course bar, and loads the files below.</td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/display.js'>display.js</a></b></td>
+					<td style='padding: 8px;'>- Builds the accessibility and colors panel.</td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/cards.js'>cards.js</a></b></td>
+					<td style='padding: 8px;'>- Tilts the project cards in 3D and plays the puck shot. Loads only with full motion and a mouse or trackpad.</td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/glass.js'>glass.js</a></b></td>
@@ -1137,7 +1147,7 @@ What the repository contains:
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/knot.js'>knot.js</a></b></td>
-					<td style='padding: 8px;'>- Draws the turning 3D knot on the homepage with WebGL. Pauses off screen and holds still for reduced motion.</td>
+					<td style='padding: 8px;'>- Draws the turning 3D knot on the homepage with WebGL. Pauses off screen and holds still when motion is off.</td>
 				</tr>
 			</table>
 		</blockquote>
