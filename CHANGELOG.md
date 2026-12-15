@@ -2,6 +2,30 @@
 
 Changes to the portfolio site, newest first.
 
+## 2026-12-15
+
+### Design
+
+- Added two looks, Daylight and Night. Each color in `style/main.css` is one `light-dark()` pair. The system setting picks the look and a button in the navigation overrides it.
+- Added a floating glass navigation bar (`js/glass.js`), page-to-page transitions and a knot icon in place of the old logo.
+- Revised the home page: a 3D knot (`js/knot.js`), a work list led by Breakaway, and shorter About and Contact sections. About says I graduated.
+- Revised the Projects page, the coursework list and the styles of the lab pages. The lab pages' HTML is unchanged.
+- Added `images/breakaway-day.webp` and `images/breakaway-night.webp`, rendered with `blender/breakaway_net.py`.
+- Replaced Inter with Instrument Sans, Sora and Unbounded, served from `vendor/`.
+
+### Browser support
+
+| Feature | Full effect | Elsewhere |
+|---|---|---|
+| Two looks (`light-dark()`) | Chrome and Edge 123, Firefox 120, Safari 17.5 and later | Daylight only, no switch |
+| Glass that bends the page | Chrome, Edge, Opera | Frosted glass |
+| Page-to-page transitions | Chrome and Edge 126, Safari 18.2 and later | Pages open the normal way |
+| 3D knot (WebGL) | Every current browser | Empty space; the text is unaffected |
+
+### Deploy notes
+
+No build step. `build_lab_pages.py` is not in this repository. Before its next run, its template can drop the anime.js tag and the inline script that adds the `js` class, and should gain the one-line look script from the `<head>` of `index.html`. Without that line, a visitor who picked the other look may see a brief flash of their system's look on a lab page.
+
 ## 2026-11-13
 
 ### Security

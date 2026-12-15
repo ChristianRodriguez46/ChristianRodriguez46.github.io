@@ -83,13 +83,13 @@ What the repository contains:
 | Component | Details |
 | :--- | :--- |
 | **Architecture** | <ul><li>Static site hosted on GitHub Pages</li><li>Separate pages for the homepage, Projects, each project and every coursework lab</li><li>Plain HTML, CSS and JavaScript; no framework and no build step</li></ul> |
-| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Dark theme that follows the visitor's system setting</li><li>The same navigation bar on every page</li></ul> |
+| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Two looks, Daylight and Night: the visitor's system setting picks one and the button in the navigation changes it</li><li>Glass panels that bend the page behind them in Chrome, Edge and Opera, and are frosted in other browsers</li><li>A live 3D knot on the homepage, drawn with WebGL and no libraries</li><li>The same navigation bar on every page</li></ul> |
 | **Code quality** | <ul><li>Every file starts with a comment block listing its sections and common problems to check</li><li>Breakaway keeps its game rules in plain modules separate from browser code, with JSDoc types checked by TypeScript</li></ul> |
 | **Documentation** | <ul><li>A README for every course and lab</li><li>Breakaway has docs for its physics, goalie AI, rules and browser code, a decisions document, a changelog and an iteration log</li></ul> |
 | **Testing** | <ul><li>Breakaway has unit, integration and statistics tests in its own repo, plus site checks that read this site's pages, all with Node's built-in test runner</li><li>GitHub Actions runs the site checks here on every push and pull request (<code>.github/workflows/breakaway-tests.yml</code>), and the game's repo runs its own tests</li></ul> |
 | **Accessibility** | <ul><li>Skip links, keyboard navigation and visible focus</li><li>Animations are skipped when the visitor's system has "Reduce motion" turned on</li></ul> |
 | **Privacy** | <ul><li>No analytics, cookies or tracking</li><li>Breakaway saves only its settings and best scores in the visitor's browser, and nothing is sent anywhere</li></ul> |
-| **Dependencies** | <ul><li>The site has none to install. The Inter font and anime.js are served from the <code>vendor/</code> folder, with their licenses in <code>CREDITS.md</code></li><li>Breakaway's <code>package.json</code> lists development tools only (Playwright, ESLint, TypeScript)</li></ul> |
+| **Dependencies** | <ul><li>The site has none to install. Its three fonts are served from the <code>vendor/</code> folder, with their licenses in <code>CREDITS.md</code></li><li>Breakaway's <code>package.json</code> lists development tools only (Playwright, ESLint, TypeScript)</li></ul> |
 
 ---
 
@@ -123,18 +123,25 @@ What the repository contains:
     │   ├── Hangman
     │   └── index.html
     ├── README.md
+    ├── blender
+    │   └── breakaway_net.py   (renders the Breakaway pictures)
     ├── images
     │   ├── apple-touch-icon.png
+    │   ├── breakaway-day.webp
+    │   ├── breakaway-night.webp
     │   ├── logo.png
     │   └── logo.svg
     ├── index.html
     ├── js
+    │   ├── glass.js
+    │   ├── knot.js
     │   └── main.js
     ├── resume
     │   └── Christian_Rodriguez_Resume.pdf
-    └── style
-        ├── coursework.css
-        └── main.css
+    ├── style
+    │   ├── coursework.css
+    │   └── main.css
+    └── vendor   (fonts, with their licenses)
 ```
 
 ---
@@ -160,7 +167,7 @@ What the repository contains:
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/index.html'>index.html</a></b></td>
-					<td style='padding: 8px;'>- My homepage: introduction, tiles for Coursework, Breakaway and Hangman, About me and Contact.</td>
+					<td style='padding: 8px;'>- My homepage: introduction with the 3D knot, work (Breakaway, research, coursework and Hangman), About and Contact.</td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/LICENSE'>LICENSE</a></b></td>
@@ -1020,7 +1027,7 @@ What the repository contains:
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/Projects/index.html'>index.html</a></b></td>
-					<td style='padding: 8px;'>- My Projects page: a tile for each personal project with links to play it, read about it and view the code.</td>
+					<td style='padding: 8px;'>- My Projects page: a panel for each personal project with links to play it, read about it and view the code.</td>
 				</tr>
 			</table>
 	<!-- Breakaway Submodule -->
@@ -1122,7 +1129,15 @@ What the repository contains:
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/main.js'>main.js</a></b></td>
-					<td style='padding: 8px;'>- Implements core site interactions and animations, enhancing user experience across pages<br>- Manages mobile navigation toggling, orchestrates hero section introductions, animates scroll-triggered elements like hangman tiles and course cards, and synchronizes navigation highlights with content sections<br>- Ensures accessibility and responsiveness, providing smooth, engaging transitions while maintaining functionality on all devices and respecting user motion preferences.</td>
+					<td style='padding: 8px;'>- Adds the look switch and remembers the choice, runs the mobile menu, highlights the section on screen in the navigation and the course bar, and loads <code>glass.js</code>.</td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/glass.js'>glass.js</a></b></td>
+					<td style='padding: 8px;'>- Makes the glass panels bend what is behind them in Chromium browsers.</td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/js/knot.js'>knot.js</a></b></td>
+					<td style='padding: 8px;'>- Draws the turning 3D knot on the homepage with WebGL. Pauses off screen and holds still for reduced motion.</td>
 				</tr>
 			</table>
 		</blockquote>
@@ -1210,7 +1225,7 @@ For a new project in its own public repo (for example `ChristianRodriguez46/NewG
    git commit -m "feat: add NewGame as a git submodule at Projects/NewGame"
    git push
    ```
-   Add its tile to `Projects/index.html` (and the homepage if it should be there).
+   Add its panel to `Projects/index.html` (and the homepage if it should be there).
 2. **Copy two workflows into the project:** a `tests` workflow (Breakaway's `tests.yml` is a
    template) and Breakaway's `notify-portfolio.yml`, unchanged. The notify workflow waits for the
    workflow named `tests`.
@@ -1226,7 +1241,8 @@ The code I wrote in this repository is released under the [MIT License](LICENSE)
 These are **not** covered by the MIT License:
 
 - `resume/`: my CV. All rights reserved.
-- `images/`: my logo and its icon versions. All rights reserved.
+- `images/`: my icon and the Breakaway pictures, which I rendered in Blender with
+  `blender/breakaway_net.py`. All rights reserved.
 - Images, photos, GIFs and logos inside `Coursework/` that I didn't create, including team and
   school logos (for example the NHL, AHL and ECHL logos in CMPS 2680 `project1` and the CSU
   Bakersfield logo). They belong to their owners and are shown here only as part of class work.
