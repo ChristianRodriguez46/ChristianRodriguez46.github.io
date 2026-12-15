@@ -6,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Rodriguez | Portfolio</title>
     <meta name="description" content="Portfolio of Christian Rodriguez: projects, coursework and contact information.">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-
-    <!-- Lets main.css hide the hero until its intro animation plays
-         (shown anyway after 2.5 seconds if the scripts fail) -->
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#eceee9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
+    <!-- Applies the look the visitor chose earlier (see js/main.js) before anything is drawn -->
+    <script>try { var look = localStorage.getItem('look'); if (look) document.documentElement.dataset.look = look; } catch (e) {}</script>
 
     <link rel="icon" type="image/svg+xml" href="images/logo.svg">
     <link rel="icon" type="image/png" sizes="512x512" href="images/logo.png">
@@ -218,8 +216,6 @@
         </div>
     </footer>
 
-    <!-- anime.js powers the animations; main.js works without it -->
-    <script src="vendor/animejs/anime.min.js" defer></script>
     <script src="js/main.js" defer></script>
 </body>
 

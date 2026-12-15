@@ -15,7 +15,7 @@
      1. Design tokens (fonts, colors, sizes) for both looks
      2. Base elements and accessibility helpers
      3. Buttons and links
-     4. Global navigation bar: logo and name, links, CV button, mobile menu
+     4. Glass panels, navigation bar, mobile menu, page transitions
      5. Homepage: hero, tiles, about and contact bands (also used by the
         Projects page: wide tile, compact hero, Breakaway rink art)
      6. Footer
@@ -24,10 +24,8 @@
    Troubleshooting
    - A color looks wrong in one look: each color is light-dark(day, night)
      in section 1. Change that side there, not in the component.
-   - Text is invisible right after load: the hero starts hidden while
-     anime.js plays its intro (section 5, "Entrance"). If the intro never
-     runs, a fallback shows it after 2.5 seconds; check the browser
-     console for a failed anime.js download.
+   - The navigation looks flat: the glass needs something behind it to
+     show. Scroll the page, or check section 4.
    ============================================================= */
 
 
@@ -99,7 +97,7 @@
     --link: #a82d06;
 
     /* Glass: navigation bar, course bar and the card on the home page */
-    --glass: rgb(248 249 246 / 0.66);
+    --glass: rgb(248 249 246 / 0.76);
     --glass-rim: rgb(255 255 255 / 0.95);
     --glass-rim-2: rgb(14 16 13 / 0.08);
     --glass-shadow: 0 10px 30px -14px rgb(14 16 13 / 0.35);
@@ -109,8 +107,9 @@
     --focus: #b83208;
 
     /* Sizes */
-    --nav-h: 52px;
-    --localnav-h: 52px;
+    --bar-top: 12px;      /* gap above the floating navigation bar */
+    --bar-h: 56px;        /* height of the navigation and course bars */
+    --nav-h: 52px;        /* height of the plain dark bar on the game pages */
     --radius-tile: 28px;
     --radius-card: 18px;
     --radius-pill: 999px;
@@ -138,7 +137,7 @@
         --accent: light-dark(#b83208, #c8ff3e);
         --link: light-dark(#a82d06, #c8ff3e);
 
-        --glass: light-dark(rgb(248 249 246 / 0.66), rgb(20 24 29 / 0.58));
+        --glass: light-dark(rgb(248 249 246 / 0.76), rgb(20 24 29 / 0.72));
         --glass-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.32));
         --glass-rim-2: light-dark(rgb(14 16 13 / 0.08), rgb(255 255 255 / 0.1));
         --glass-shadow: 0 10px 30px -14px light-dark(rgb(14 16 13 / 0.35), rgb(0 0 0 / 0.8));
@@ -182,8 +181,8 @@
 
 html {
     scroll-behavior: smooth;
-    /* Keeps anchor targets from hiding under the sticky bars */
-    scroll-padding-top: calc(var(--nav-h) + 16px);
+    /* Keeps anchor targets from hiding under the sticky bar */
+    scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + 20px);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -331,89 +330,120 @@ main:focus {
 }
 
 
-/* ---------- 4. Global navigation bar ---------- */
-/* Layout:  [logo  Christian Rodriguez]   Home  About  Projects  Coursework  Contact   [CV (PDF)]
-   On phones the links and the CV button move into a full-screen menu
-   opened by the two-bar button (main.js). The same markup is on every
-   page; only the relative paths change. */
-.globalnav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    height: var(--nav-h);
-    border-bottom: 1px solid color-mix(in srgb, var(--hairline) 55%, transparent);
+/* ---------- 4. Glass and the navigation bar ---------- */
+/* Glass panels: the navigation bar, the course bar (coursework.css) and
+   anything with class="glass". The glass is drawn on ::before, because a
+   backdrop-filter on the bar itself would trap the fixed mobile menu inside
+   it. js/glass.js adds .refract in Chromium, where the glass also bends the
+   page behind it; other browsers show the frosted version. */
+.globalnav,
+.localnav,
+.glass {
+    isolation: isolate;
 
-    /* The frosted glass lives on a pseudo-element. Putting backdrop-filter
-       on .globalnav itself would trap the fixed mobile menu inside the
-       bar (a filter creates a new containing block). */
     &::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--glass);
-        backdrop-filter: saturate(180%) blur(20px);
-        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background:
+            radial-gradient(120% 90% at 15% 0%, var(--glass-rim-2), transparent 60%),
+            var(--glass);
+        border-radius: inherit;
+        box-shadow:
+            inset 0 1px 0 var(--glass-rim),
+            inset 0 0 0 1px var(--glass-rim-2),
+            var(--glass-shadow);
+        -webkit-backdrop-filter: blur(16px) saturate(170%);
+        backdrop-filter: blur(16px) saturate(170%);
+        pointer-events: none;
     }
 
-    /* Solid bar while the mobile menu is open */
-    .menu-open &::before {
-        background: var(--canvas);
+    &.refract::before {
+        backdrop-filter: var(--glass-filter);
     }
 
-    /* On pages with a course bar (coursework), the course bar sticks
-       instead, the way Apple product pages work */
+    @media (prefers-reduced-transparency: reduce) {
+        &::before,
+        &.refract::before {
+            background: var(--card);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+}
+
+/* Layout:  Christian Rodriguez     Home  About  Projects  Coursework  Contact   [CV (PDF)]  (look)
+   On phones the links and the CV button move into a full-screen menu opened
+   by the two-bar button (main.js). The same markup is on every page; only
+   the relative paths change. The look switch is added by main.js. */
+.globalnav {
+    position: sticky;
+    top: var(--bar-top);
+    z-index: 100;
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    height: var(--bar-h);
+    margin: var(--bar-top) auto 0;
+    font-family: var(--font-text);
+    border-radius: var(--radius-pill);
+
+    /* On the coursework page the course bar sticks instead */
     .has-localnav & {
         position: relative;
+        top: auto;
     }
 
-    /* Pages with their own full-screen design (Hangman) keep the bar fixed
-       on top and always dark */
+    /* The games keep a plain, always-dark bar across the top */
     &.globalnav--dark {
         position: fixed;
         inset: 0 0 auto 0;
+        width: auto;
+        height: var(--nav-h);
+        margin: 0;
         color-scheme: dark;
+        border-radius: 0;
+
+        & .globalnav__inner {
+            max-width: calc(var(--content) + 2 * var(--gutter));
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
     }
 
     & .globalnav__inner {
         display: flex;
         align-items: center;
-        gap: 16px;
-        max-width: calc(var(--content) + 2 * var(--gutter));
+        gap: 10px;
         height: 100%;
-        margin: 0 auto;
-        padding: 0 var(--gutter);
-        font-family: var(--font-text);
+        padding: 0 8px 0 24px;
     }
 
-    /* Logo and name: link to the home page */
+    /* The name, linking to the home page */
     & .globalnav__brand {
         display: flex;
         flex: none;
         align-items: center;
-        gap: 10px;
+        min-height: 44px;
         margin-right: auto;
         color: var(--ink);
         border-radius: 8px;
 
         &:hover {
+            color: var(--accent);
             text-decoration: none;
         }
     }
 
+    /* The knot is the browser tab icon; the bar shows the name alone */
     & .globalnav__logo {
-        width: 30px;
-        height: 30px;
-        transition: transform 0.4s var(--ease);
-    }
-
-    & .globalnav__brand:hover .globalnav__logo {
-        transform: rotate(-12deg);
+        display: none;
     }
 
     & .globalnav__name {
-        font-size: 15px;
+        font-family: var(--font-display);
+        font-size: 17px;
         font-weight: 600;
+        letter-spacing: -0.02em;
         white-space: nowrap;
     }
 
@@ -421,65 +451,84 @@ main:focus {
     & .globalnav__menu {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 10px;
     }
 
     & .globalnav__links {
         display: flex;
-        gap: 2px;
         list-style: none;
 
         & a {
-            display: block;
-            padding: 6px 12px;
-            font-size: 14px;
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0 14px;
+            font-size: 15px;
+            font-weight: 500;
             color: var(--ink);
             border-radius: var(--radius-pill);
-            opacity: 0.8;
-            transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease);
+            transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 
             &:hover {
-                opacity: 1;
                 text-decoration: none;
-                background: color-mix(in srgb, var(--fill) 70%, transparent);
+                background: color-mix(in srgb, var(--ink) 9%, transparent);
             }
 
-            /* The page you are on */
-            &[aria-current="page"] {
-                opacity: 1;
-                font-weight: 600;
-                background: var(--fill);
+            /* The page or section you are on */
+            &[aria-current] {
+                color: var(--on-action);
+                background: var(--action);
             }
         }
     }
 
-    /* CV (PDF): a small solid pill so it stands out */
     & .globalnav__cv {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
-        font-size: 14px;
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 15px;
         font-weight: 600;
         white-space: nowrap;
-        color: var(--on-action);
-        background: var(--action);
+        color: var(--ink);
+        border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
         border-radius: var(--radius-pill);
-        transition: background-color 0.2s var(--ease);
+        transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
 
         &:hover {
             text-decoration: none;
-            background: var(--action-hover);
+            background: color-mix(in srgb, var(--ink) 9%, transparent);
+            border-color: var(--ink);
+        }
+    }
+
+    /* Sun and moon: shows the look you would switch to */
+    & .globalnav__look {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        color: var(--ink);
+        background: none;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+
+        &:hover {
+            background: color-mix(in srgb, var(--ink) 9%, transparent);
         }
 
-        /* small "opens elsewhere" arrow, drawn with borders */
-        &::after {
-            content: "";
-            width: 0.4em;
-            height: 0.4em;
-            border-top: 0.11em solid currentColor;
-            border-right: 0.11em solid currentColor;
-            transform: translateY(0.05em) rotate(45deg);
+        & svg {
+            fill: none;
+            stroke: light-dark(transparent, currentColor);
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        & .look-moon {
+            stroke: light-dark(currentColor, transparent);
         }
     }
 
@@ -492,21 +541,21 @@ main:focus {
         & .globalnav__toggle {
             display: inline-flex;
             flex-direction: column;
+            order: 1;
             justify-content: center;
             gap: 6px;
             width: 44px;
             height: 44px;
-            margin-right: -12px;
             color: var(--ink);
             background: none;
             border: 0;
-            border-radius: 10px;
+            border-radius: 50%;
             cursor: pointer;
 
             & .globalnav__toggle-bar {
                 display: block;
-                width: 18px;
-                height: 1.5px;
+                width: 20px;
+                height: 2px;
                 margin: 0 auto;
                 background: currentColor;
                 border-radius: 1px;
@@ -516,74 +565,100 @@ main:focus {
             /* Bars turn into an X while the menu is open */
             &[aria-expanded="true"] .globalnav__toggle-bar {
                 &:first-child {
-                    transform: translateY(3.75px) rotate(45deg);
+                    transform: translateY(4px) rotate(45deg);
                 }
 
                 &:last-child {
-                    transform: translateY(-3.75px) rotate(-45deg);
+                    transform: translateY(-4px) rotate(-45deg);
                 }
             }
         }
 
-        /* Full-screen menu panel; main.js adds .is-open */
+        & .globalnav__look {
+            width: 44px;
+            height: 44px;
+        }
+
+        /* Full-screen menu behind the bar; main.js adds .is-open */
         & .globalnav__menu {
             position: fixed;
-            inset: var(--nav-h) 0 0 0;
+            inset: 0;
+            z-index: -2;
             flex-direction: column;
             align-items: stretch;
             gap: 28px;
-            padding: 8px var(--gutter) 48px;
+            padding: calc(var(--bar-top) + var(--bar-h) + 20px) var(--gutter) 40px;
             overflow-y: auto;
             background: var(--canvas);
             visibility: hidden;
             opacity: 0;
-            transition: opacity 0.3s var(--ease), visibility 0s linear 0.3s;
+            transition: opacity 0.25s var(--ease), visibility 0s linear 0.25s;
 
             &.is-open {
                 visibility: visible;
                 opacity: 1;
-                transition: opacity 0.3s var(--ease);
+                transition: opacity 0.25s var(--ease);
             }
         }
 
         & .globalnav__links {
             flex-direction: column;
-            gap: 0;
 
             & li {
                 border-bottom: 1px solid var(--hairline);
             }
 
             & a {
-                padding: 14px 0;
+                min-height: 64px;
+                padding: 0;
                 font-family: var(--font-display);
                 font-size: 28px;
                 font-weight: 600;
-                line-height: 1.14;
+                letter-spacing: -0.025em;
                 border-radius: 0;
-                opacity: 1;
 
                 &:hover,
-                &[aria-current="page"] {
+                &[aria-current] {
+                    color: var(--accent);
                     background: none;
-                }
-
-                &[aria-current="page"] {
-                    color: var(--link);
                 }
             }
         }
 
         & .globalnav__cv {
             justify-content: center;
-            min-height: 48px;
+            min-height: 52px;
             font-size: 17px;
         }
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 359px) {
+        & .globalnav__inner {
+            padding-left: 16px;
+        }
+
         & .globalnav__name {
-            display: none;
+            font-size: 15px;
+        }
+    }
+}
+
+/* Moving between pages: the page cross-fades and the highlighted link slides
+   to its new place. Works in Chrome, Edge and Safari 18.2 and later; other
+   browsers open the page the normal way. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*) {
+        animation-duration: 0.35s;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    @media (min-width: 834px) {
+        .globalnav__links a[aria-current="page"] {
+            view-transition-name: nav-current;
         }
     }
 }
@@ -637,22 +712,22 @@ main:focus {
     }
 }
 
-/* Entrance: hero pieces start hidden only while JavaScript is running
-   (the "js" class is set in each page's <head>). main.js plays the
-   anime.js intro and adds "anim-ready". If that never happens, the
-   fallback animation shows everything after 2.5 seconds. */
-.js [data-animate] {
-    opacity: 0;
-    animation: reveal-fallback 0.01s linear 2.5s forwards;
+/* Entrance: the main lines of a page rise into place once. They start
+   mostly visible, so nothing is ever hidden if a script or style is slow. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-animate] {
+        animation: rise 0.7s var(--ease) backwards;
+
+        & + [data-animate] {
+            animation-delay: 0.07s;
+        }
+    }
 }
 
-.js.anim-ready [data-animate] {
-    animation: none;
-}
-
-@keyframes reveal-fallback {
-    to {
-        opacity: 1;
+@keyframes rise {
+    from {
+        opacity: 0.35;
+        transform: translateY(16px);
     }
 }
 
@@ -960,10 +1035,6 @@ main:focus {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-delay: 0s !important;
-    }
-
-    .js [data-animate] {
-        opacity: 1;
     }
 }
 
