@@ -84,18 +84,10 @@
         <section class="projects" role="region" aria-label="Projects">
 
             <article class="showcase" aria-labelledby="tile-breakaway">
-                <div class="showcase__art" aria-hidden="true">
-                    <svg class="rink-art" viewBox="0 0 360 230" focusable="false">
-                        <rect class="rink-art__ice" x="3" y="3" width="354" height="224" rx="48"/>
-                        <path class="rink-art__crease" d="M142 60 A38 38 0 0 0 218 60 Z"/>
-                        <circle class="rink-art__circle" cx="88" cy="128" r="30"/>
-                        <circle class="rink-art__circle" cx="272" cy="128" r="30"/>
-                        <circle class="rink-art__dot" cx="88" cy="128" r="5"/>
-                        <circle class="rink-art__dot" cx="272" cy="128" r="5"/>
-                        <line class="rink-art__goal-line" x1="4" y1="60" x2="356" y2="60"/>
-                        <rect class="rink-art__net" x="158" y="38" width="44" height="22" rx="3"/>
-                        <line class="rink-art__blue-line" x1="4" y1="192" x2="356" y2="192"/>
-                    </svg>
+                <div class="showcase__art showcase__art--photo" aria-hidden="true">
+                    <!-- One picture for each look (rendered by blender/breakaway_net.py); only the one on show is downloaded -->
+                    <img class="look-day" src="../images/breakaway-day.webp" alt="" width="1400" height="1008" loading="lazy">
+                    <img class="look-night" src="../images/breakaway-night.webp" alt="" width="1400" height="1008" loading="lazy">
                 </div>
                 <div class="showcase__text">
                     <h2 class="showcase__title" id="tile-breakaway">Breakaway</h2>

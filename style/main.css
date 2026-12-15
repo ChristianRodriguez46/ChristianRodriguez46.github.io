@@ -170,6 +170,34 @@
 }
 
 
+/* Pictures that come in a version for each look */
+.look-night {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-look="day"]) {
+        & .look-day {
+            display: none;
+        }
+
+        & .look-night {
+            display: block;
+        }
+    }
+}
+
+:root[data-look="night"] {
+    & .look-day {
+        display: none;
+    }
+
+    & .look-night {
+        display: block;
+    }
+}
+
+
 /* ---------- 2. Base elements and accessibility helpers ---------- */
 *,
 *::before,
@@ -865,6 +893,27 @@ main:focus {
         background: var(--canvas-alt);
     }
 
+    /* A picture that fills its side of the panel */
+    & .showcase__art--photo {
+        position: relative;
+        min-height: 450px;
+        padding: 0;
+
+        & img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 42% 70%;
+            transition: scale 0.8s var(--ease);
+        }
+    }
+
+    &:hover .showcase__art--photo img {
+        scale: 1.03;
+    }
+
     & .showcase__text {
         align-self: center;
         padding: clamp(24px, 4vw, 52px);
@@ -892,6 +941,11 @@ main:focus {
 
         & .showcase__art {
             min-height: 220px;
+        }
+
+        & .showcase__art--photo {
+            min-height: 0;
+            aspect-ratio: 1.39;
         }
     }
 }
@@ -1161,64 +1215,6 @@ main:focus {
     & .is-found {
         color: var(--accent);
         border-bottom-color: var(--accent);
-    }
-}
-
-/* Breakaway picture: one end of a hockey rink, drawn in the HTML as an
-   inline SVG. Like a photo of a rink, it keeps the same ice colors in
-   light and dark mode on purpose, so these are fixed colors and not
-   theme tokens. Every color lives in the variables below. */
-.rink-art {
-    --rink-ice: #f4f8fc;
-    --rink-boards: #9aa5b1;
-    --rink-red: #c8102e;
-    --rink-blue: #1b5fb4;
-    --rink-crease: #cfe4f7;
-    --rink-net: #6b7480;
-    --rink-net-mesh: #dde3ea;
-
-    display: block;
-    width: min(100%, 340px);
-    height: auto;
-    margin: 0 auto;
-
-    & .rink-art__ice {
-        fill: var(--rink-ice);
-        stroke: var(--rink-boards);
-        stroke-width: 3;
-    }
-
-    & .rink-art__goal-line {
-        stroke: var(--rink-red);
-        stroke-width: 3;
-    }
-
-    & .rink-art__blue-line {
-        stroke: var(--rink-blue);
-        stroke-width: 7;
-    }
-
-    & .rink-art__crease {
-        fill: var(--rink-crease);
-        stroke: var(--rink-red);
-        stroke-width: 2.5;
-    }
-
-    & .rink-art__net {
-        fill: var(--rink-net-mesh);
-        stroke: var(--rink-net);
-        stroke-width: 3;
-        stroke-linejoin: round;
-    }
-
-    & .rink-art__dot {
-        fill: var(--rink-red);
-    }
-
-    & .rink-art__circle {
-        fill: none;
-        stroke: var(--rink-red);
-        stroke-width: 2;
     }
 }
 
