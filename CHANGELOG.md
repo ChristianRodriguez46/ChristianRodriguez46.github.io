@@ -9,6 +9,7 @@ Changes to the portfolio site, newest first.
 - Added two looks, Daylight and Night. Each color in `style/main.css` is one `light-dark()` pair. The system setting picks the look and a button in the navigation overrides it.
 - Added a floating glass navigation bar (`js/glass.js`), page-to-page transitions and a knot icon in place of the old logo.
 - Revised the home page: a 3D knot (`js/knot.js`), a work list led by Breakaway, and shorter About and Contact sections. About says I graduated and lists my minor in Applied Statistics. The research entry names the authors in their published order.
+- Revised the resume PDF: graduated, minor in Applied Statistics, a shorter summary, two more projects, and the article cited as the journal published it (author order, 2026, volume and article number).
 - Revised the Projects page, the coursework list and the styles of the lab pages. The lab pages' HTML is unchanged.
 - Added two more color schemes. Electric (black and blue) is the default; Lime and Coral are options. Each has a Daylight and a Night version, and the icon in the browser tab changes with the scheme.
 - Added full motion: project cards that tilt in 3D (`js/cards.js`), a knot that leans toward the pointer, and sections that settle into place while scrolling.
