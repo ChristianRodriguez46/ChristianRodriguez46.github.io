@@ -1,32 +1,70 @@
-"""Renders the Breakaway picture: a puck flying toward a hockey net.
+"""Renders the Breakaway animation: a puck flies into a hockey net.
 
-Makes one picture for each look of the site. Everything is built by this
-script, so there is no .blend file to keep.
+The site stacks three layers so they can move apart when the card tilts:
+    ice    the rink without the puck, with the net's shadow and reflection
+    net    the net alone, see-through; plus the frames where it bulges
+    puck   the puck alone, see-through, one small square per frame
+There is one set for every color scheme in Daylight and in Night.
+Everything is built by this script, so there is no .blend file to keep.
 
-Run from the repo root (Blender 4.2 or later):
-    blender --background --factory-startup --python blender/breakaway_net.py -- out_folder [width]
+Run from the repo root (Blender 4.2 or later), then pack the frames:
+    blender --background --factory-startup --python blender/breakaway_net.py -- out_folder [variant ...]
+    python blender/pack_frames.py out_folder
 
-It writes breakaway-day.png and breakaway-night.png. The site uses them as
-images/breakaway-day.webp and images/breakaway-night.webp.
+Variants: lime-day lime-night electric-day electric-night coral-day coral-night
+Add "preview" for a quick, rough version.
 """
+import json
 import math
+import os
 import sys
 
 import bpy
-from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Euler, Vector
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT = ARGS[0]
-WIDTH = int(ARGS[1]) if len(ARGS) > 1 else 1400
+PREVIEW = "preview" in ARGS
+WIDTH, HEIGHT_PX = 1400, 1008     # full picture
+NET_WIDTH = 800                   # the moving net frames are smaller
+CELL = 320                        # square around the puck, in full-picture pixels
 
 LOOKS = {
-    "day": dict(world=(0.80, 0.82, 0.77), world_strength=0.9, ice=(0.80, 0.83, 0.81), ice_rough=0.16,
-                boards=(0.84, 0.86, 0.81), strip=(0.50, 0.03, 0.002), strip_glow=0.0,
-                frame=(0.43, 0.020, 0.001), net=(0.95, 0.95, 0.93), key=260, rim=(1.0, 0.80, 0.66), rim_power=45, exposure=0.55),
-    "night": dict(world=(0.004, 0.005, 0.007), world_strength=1.0, ice=(0.020, 0.025, 0.031), ice_rough=0.13,
-                  boards=(0.010, 0.012, 0.015), strip=(0.56, 1.0, 0.045), strip_glow=1.6,
-                  frame=(0.42, 0.86, 0.03), net=(0.80, 0.84, 0.88), key=70, rim=(0.72, 1.0, 0.30), rim_power=16, exposure=0.35),
+    "lime-day": dict(edge=0.35, world=(0.80, 0.82, 0.77), world_strength=0.9, ice=(0.80, 0.83, 0.81), ice_rough=0.16,
+                     boards=(0.84, 0.86, 0.81), strip=(0.50, 0.03, 0.002), strip_glow=0.0,
+                     frame=(0.43, 0.020, 0.001), net=(0.95, 0.95, 0.93), key=260, rim=(1.0, 0.80, 0.66),
+                     rim_power=45, exposure=0.55),
+    "lime-night": dict(edge=0.9, world=(0.004, 0.005, 0.007), world_strength=1.0, ice=(0.020, 0.025, 0.031), ice_rough=0.13,
+                       boards=(0.010, 0.012, 0.015), strip=(0.56, 1.0, 0.045), strip_glow=1.6,
+                       frame=(0.42, 0.86, 0.03), net=(0.80, 0.84, 0.88), key=70, rim=(0.72, 1.0, 0.30),
+                       rim_power=16, exposure=0.35),
+    "electric-day": dict(edge=0.35, world=(0.74, 0.80, 0.93), world_strength=0.9, ice=(0.77, 0.82, 0.90), ice_rough=0.16,
+                         boards=(0.80, 0.85, 0.95), strip=(0.006, 0.022, 0.52), strip_glow=0.0,
+                         frame=(0.006, 0.022, 0.52), net=(0.94, 0.96, 1.0), key=260, rim=(0.70, 0.82, 1.0),
+                         rim_power=45, exposure=0.55),
+    "electric-night": dict(edge=0.9, world=(0.002, 0.003, 0.010), world_strength=1.0, ice=(0.008, 0.012, 0.045), ice_rough=0.13,
+                           boards=(0.003, 0.005, 0.020), strip=(0.10, 0.27, 1.0), strip_glow=6.0,
+                           frame=(0.025, 0.075, 1.0), net=(0.72, 0.84, 1.0), key=75, rim=(0.28, 0.48, 1.0),
+                           rim_power=40, exposure=0.35),
+    "coral-day": dict(edge=0.35, world=(0.90, 0.80, 0.74), world_strength=0.9, ice=(0.86, 0.79, 0.75), ice_rough=0.16,
+                      boards=(0.91, 0.81, 0.75), strip=(0.34, 0.016, 0.026), strip_glow=0.0,
+                      frame=(0.34, 0.016, 0.026), net=(1.0, 0.95, 0.92), key=260, rim=(1.0, 0.78, 0.68),
+                      rim_power=45, exposure=0.5),
+    "coral-night": dict(edge=0.9, world=(0.008, 0.003, 0.004), world_strength=1.0, ice=(0.034, 0.014, 0.018), ice_rough=0.13,
+                        boards=(0.016, 0.006, 0.008), strip=(1.0, 0.20, 0.10), strip_glow=2.2,
+                        frame=(0.90, 0.13, 0.07), net=(0.96, 0.86, 0.81), key=75, rim=(1.0, 0.45, 0.30),
+                        rim_power=22, exposure=0.35),
 }
+
+# The shot, 36 frames at 30 a second
+FRAMES = 36
+HIT = 11                          # the puck reaches the netting
+NET_FRAMES = range(HIT, HIT + 16) # the netting moves in these
+START = Vector((-0.800, -2.115, 0.128))
+TARGET = Vector((0.56, 0.55, 0.90))
+REST = Vector((0.40, 0.42, 0.0127))
+GROWTH = 2.6                      # at true scale the puck would vanish by the net
 
 # Net size in meters: 6 ft by 4 ft
 HALF_WIDTH, HEIGHT, DEPTH, SHELF = 0.915, 1.22, 1.0, 0.45
@@ -56,6 +94,7 @@ def tube(points, radius, mat):
         p.co = (*co, 1)
     spline.use_smooth = True
     obj = bpy.data.objects.new("tube", curve)
+    obj["net"] = True
     obj.data.materials.append(mat)
     bpy.context.collection.objects.link(obj)
 
@@ -91,11 +130,51 @@ def netting(rows, mat):
     mesh = bpy.data.meshes.new("netting")
     mesh.from_pydata(verts, [], faces)
     obj = bpy.data.objects.new("netting", mesh)
+    obj["net"] = True
     obj.data.materials.append(mat)
     wire = obj.modifiers.new("wire", "WIREFRAME")
     wire.thickness = 0.0065
     wire.use_replace = True
     bpy.context.collection.objects.link(obj)
+    # Cords tied to the frame stay put; the middle moves most
+    hold = []
+    for r in range(len(rows)):
+        for i in range(n):
+            edge = min(r, len(rows) - 1 - r, i, n - 1 - i)
+            hold.append(min(1.0, edge / 5))
+    return obj, [Vector(v) for v in verts], hold
+
+
+def bulge(sheet, frame):
+    """Pushes the netting out where the puck hit it, then lets it swing back."""
+    obj, rest, hold = sheet
+    t = frame - HIT
+    push = 0.0 if t < 0 else math.exp(-t / 5.0) * math.cos(t * 0.62 - 0.3)
+    for vert, home, free in zip(obj.data.vertices, rest, hold):
+        to_hit = TARGET - home
+        near = math.exp(-to_hit.length_squared / 0.16) * push * free
+        # Pushed back and up, with the cords around the hit drawn toward it
+        vert.co = home + Vector((0.10, 0.40, 0.16)) * near + to_hit * (0.62 * near)
+    obj.data.update()
+
+
+def puck_pose(frame):
+    """Where the puck is, how it is turned and how big it is on a frame."""
+    if frame <= HIT:
+        t = frame / HIT
+        t = t * t * (0.55 + 0.45 * t)            # a quick start, then full speed
+        place = START.lerp(TARGET, t)
+        place.z += 0.08 * math.sin(math.pi * t)
+        return place, Euler((0.36 + 0.75 * t, -0.62 + 1.0 * t, 6.2 * t)), 1 + (GROWTH - 1) * t
+    t = (frame - HIT) / (FRAMES - 1 - HIT)
+    fall = min(1.0, t / 0.6)
+    floor = REST.z * GROWTH
+    place = TARGET.lerp(REST, fall)
+    place.z = TARGET.z + (floor - TARGET.z) * fall * fall
+    if fall == 1.0:
+        place.z += 0.09 * abs(math.sin((t - 0.6) / 0.4 * math.pi)) * (1 - t) * 2
+    left = (1 - fall) ** 0.7                     # how much of the tilt is left
+    return place, Euler((1.11 * left, 0.38 * left, 6.2 + 1.2 * t)), GROWTH
 
 
 def area_light(location, target, size, power, color=(1, 1, 1)):
@@ -107,6 +186,7 @@ def area_light(location, target, size, power, color=(1, 1, 1)):
     obj.location = location
     obj.rotation_euler = (Vector(target) - Vector(location)).to_track_quat("-Z", "Y").to_euler()
     bpy.context.collection.objects.link(obj)
+    return obj
 
 
 def build(look):
@@ -176,8 +256,7 @@ def build(look):
         sag = 0.05 * math.sin(math.pi * t)
         rows.append([(a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t - sag, a[2] * (1 - t) + b[2] * t)
                      for a, b in zip(top, base)])
-    netting(rows, cord)
-    netting([[(x, y * r / 8, HEIGHT - 0.025 * math.sin(math.pi * r / 8)) for x, y, _ in top] for r in range(9)], cord)
+    sheets = [netting(rows, cord), netting([[(x, y * r / 8, HEIGHT - 0.025 * math.sin(math.pi * r / 8)) for x, y, _ in top] for r in range(9)], cord)]
 
     # Puck: 3 in by 1 in of rubber, tilted as it flies
     rubber, shader = material("rubber", (0.013, 0.013, 0.014), 0.42)
@@ -190,6 +269,8 @@ def build(look):
     edge.segments = 4
     edge.limit_method = "ANGLE"
     bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+    puck.name = "puck"
+    puck.rotation_mode = "XYZ"
 
     area_light((-2.2, -2.6, 3.4), (0, -0.6, 0.3), 2.6, look["key"])
     area_light((0.5, -1.2, 0.8), puck.location, 0.5, look["rim_power"] * 0.35, look["rim"])
@@ -205,23 +286,81 @@ def build(look):
     obj.rotation_euler = (Vector((0.02, 0.0, 0.43)) - Vector(obj.location)).to_track_quat("-Z", "Y").to_euler()
     bpy.context.collection.objects.link(obj)
     scene.camera = obj
+    return puck, sheets
 
 
-def render(name, exposure):
+def render(path, samples, width=WIDTH, box=None):
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.samples = 160
-    scene.cycles.use_denoising = True
-    scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = exposure
-    scene.render.resolution_x = WIDTH
-    scene.render.resolution_y = round(WIDTH * 0.72)
-    scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = f"{OUT}/breakaway-{name}.png"
+    scene.cycles.samples = 12 if PREVIEW else samples
+    scene.render.resolution_x = width
+    scene.render.resolution_y = round(width * HEIGHT_PX / WIDTH)
+    scene.render.use_border = scene.render.use_crop_to_border = box is not None
+    if box:
+        scene.render.border_min_x, scene.render.border_min_y, scene.render.border_max_x, scene.render.border_max_y = box
+    scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
 
 
-for look_name, settings in LOOKS.items():
-    build(settings)
-    render(look_name, settings["exposure"])
+def show(layer, puck):
+    """Only the chosen layer faces the camera. The others still light it and
+    show up in its reflections, except that the net and the puck ignore each
+    other."""
+    for obj in bpy.context.scene.objects:
+        if obj.type not in {"MESH", "CURVE"}:
+            continue
+        mine = "puck" if obj == puck else "net" if obj.get("net") else "ice"
+        obj.visible_camera = mine == layer
+        # The moving net would throw odd shadows on the puck, so it sits that pass out
+        obj.hide_render = (obj == puck and layer != "puck") or (mine == "net" and layer == "puck")
+    bpy.context.scene.render.film_transparent = layer != "ice"
+
+
+def render_variant(name, look):
+    puck, sheets = build(look)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.use_denoising = True
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.view_settings.exposure = look["exposure"]
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    folder = f"{OUT}/{name}"
+    os.makedirs(folder, exist_ok=True)
+
+    show("ice", puck)
+    render(f"{folder}/ice.png", 160)
+    show("net", puck)
+    render(f"{folder}/net.png", 160)
+    for frame in NET_FRAMES:
+        for sheet in sheets:
+            bulge(sheet, frame)
+        render(f"{folder}/net-{frame:02d}.png", 48, NET_WIDTH)
+    for sheet in sheets:
+        bulge(sheet, -1)
+
+    show("puck", puck)
+    # A small light that travels with the puck, so its edge never gets lost
+    spot = area_light((0, 0, 0.5), (0, 0, 0), 0.14, 1, look["rim"])
+    path = []
+    for frame in range(FRAMES):
+        puck.location, puck.rotation_euler, size = puck_pose(frame)
+        puck.scale = (size, size, size)
+        spot.location = puck.location + Vector((0.20, 0.10, 0.13)) * size
+        spot.data.energy = 0.9 * size * size * look["edge"]
+        bpy.context.view_layer.update()
+        view = world_to_camera_view(scene, scene.camera, puck.location)
+        # Whole pixels, so the square lands exactly where the site puts it
+        left = round(view.x * WIDTH - CELL / 2)
+        bottom = round(view.y * HEIGHT_PX - CELL / 2)
+        render(f"{folder}/puck-{frame:02d}.png", 64,
+               box=(left / WIDTH, bottom / HEIGHT_PX, (left + CELL) / WIDTH, (bottom + CELL) / HEIGHT_PX))
+        path.append([left, HEIGHT_PX - bottom - CELL])
+    with open(f"{OUT}/path.json", "w") as file:
+        json.dump(path, file)
+
+
+for variant, settings in LOOKS.items():
+    wanted = [a for a in ARGS[1:] if a != "preview"]
+    if not wanted or variant in wanted:
+        render_variant(variant, settings)
