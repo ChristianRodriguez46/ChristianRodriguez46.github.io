@@ -6,15 +6,17 @@
    is parsed. No libraries.
 
    What this file does
-     1. Look switch       adds the Daylight / Night button to the navigation
-                          and remembers the visitor's choice.
+     1. Display settings  remembers what the visitor chose in the
+                          accessibility and colors panel, and adds the
+                          Daylight / Night button to the navigation.
      2. Mobile menu       opens and closes the navigation on small screens
                           and keeps the ARIA attributes in sync.
      3. Home sections     highlights Home, About or Contact in the navigation
                           while scrolling the home page.
      4. Course bar        highlights the course you are looking at in the
                           sticky course bar (coursework page only).
-     5. Liquid glass      loads js/glass.js.
+     5. Other files       loads js/glass.js (liquid glass) and js/display.js
+                          (the accessibility and colors panel).
 
    Every part checks that its elements exist first, so the same file works
    on every page. Animation is all CSS (style/main.css), and the pages read
@@ -41,70 +43,107 @@
     var alwaysDark = Boolean(header && header.classList.contains('globalnav--dark'));
 
 
-    /* ---------- 1. Look switch ---------- */
-    // The system setting picks the look until the visitor uses the switch.
-    // Their choice is saved as "day" or "night" in localStorage under "look".
-    // Pages whose <head> I write by hand also read it there, before the first
-    // paint; on the generated lab pages it is applied here.
+    /* ---------- 1. Display settings and the look switch ---------- */
+    // What a visitor picked in the accessibility and colors panel or with the
+    // look switch. Each setting is an attribute on <html>: "look" becomes
+    // data-look, and so on. The choices are saved together in localStorage
+    // under "display". A setting that isn't there follows the device.
+    // Pages whose <head> I write by hand also put them back there, before the
+    // first paint; on the generated lab pages it happens here.
+    var SETTINGS = ['scheme', 'look', 'text', 'vision', 'contrast', 'links', 'spacing'];
     var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var systemContrast = window.matchMedia('(prefers-contrast: more)');
+    var canSwitch = Boolean(window.CSS && CSS.supports('color', 'light-dark(#fff, #000)'));
 
-    function currentLook() {
-        return root.dataset.look || (systemDark.matches ? 'night' : 'day');
-    }
-
-    function savedLook() {
+    function saved() {
         try {
-            return localStorage.getItem('look');
+            return JSON.parse(localStorage.getItem('display')) || {};
         } catch (error) {
-            return null; // storage is blocked: the switch still works for this page
+            return {}; // nothing saved, or storage is blocked
         }
     }
 
-    function applyLook(look) {
-        root.dataset.look = look;
-        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-            meta.content = look === 'night' ? '#0a0c0f' : '#eceee9';
+    function apply(choices) {
+        SETTINGS.forEach(function (name) {
+            // Letters and digits only, so nothing odd in storage reaches the page
+            if (/^[a-z0-9]+$/.test(choices[name] || '')) {
+                root.dataset[name] = choices[name];
+            } else {
+                delete root.dataset[name];
+            }
         });
-        document.dispatchEvent(new CustomEvent('lookchange'));
+        if (systemContrast.matches && !choices.contrast) {
+            root.dataset.contrast = 'more';
+        }
+        var canvas = getComputedStyle(document.body).backgroundColor;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.content = canvas;
+        });
+        document.dispatchEvent(new CustomEvent('displaychange'));
     }
 
-    if (header && !alwaysDark && window.CSS && CSS.supports('color', 'light-dark(#fff, #000)')) {
-        var saved = savedLook();
-        if (saved === 'day' || saved === 'night') {
-            applyLook(saved);
-        }
+    function change(changes) {
+        var choices = changes ? Object.assign(saved(), changes) : {};
+        var kept = {};
+        SETTINGS.forEach(function (name) {
+            if (choices[name]) {
+                kept[name] = choices[name];
+            }
+        });
+        try {
+            localStorage.setItem('display', JSON.stringify(kept));
+        } catch (error) { /* storage is blocked: the choice lasts for this page */ }
 
+        if (document.startViewTransition && !prefersReducedMotion) {
+            document.startViewTransition(function () {
+                apply(kept);
+            });
+        } else {
+            apply(kept);
+        }
+    }
+
+    // Used by js/display.js and js/knot.js
+    window.siteDisplay = {
+        isNight: function () {
+            return root.dataset.look ? root.dataset.look === 'night' : systemDark.matches;
+        },
+        scheme: function () {
+            return { redgreen: 'electric', blueyellow: 'coral' }[root.dataset.vision] || root.dataset.scheme || 'lime';
+        },
+        set: change,   // set({ text: '130' }); an empty value goes back to the default
+        reset: function () {
+            change(null);
+        }
+    };
+
+    if (alwaysDark) {
+        // The games have their own design: only the colors of their bar follow
+        apply({ scheme: saved().scheme });
+    } else if (canSwitch) {
+        apply(saved());
+    }
+
+    if (header && !alwaysDark && canSwitch) {
         var lookButton = document.createElement('button');
         lookButton.type = 'button';
         lookButton.className = 'globalnav__look';
-        // A circle that CSS turns into a sun or a moon
+        // CSS shows the sun or the moon
         lookButton.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">' +
             '<g class="look-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g>' +
             '<path class="look-moon" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg>';
 
         var labelLookButton = function () {
-            var label = currentLook() === 'night' ? 'Switch to the Daylight look' : 'Switch to the Night look';
+            var label = window.siteDisplay.isNight() ? 'Switch to the Daylight look' : 'Switch to the Night look';
             lookButton.setAttribute('aria-label', label);
             lookButton.title = label;
         };
         labelLookButton();
         systemDark.addEventListener('change', labelLookButton);
+        document.addEventListener('displaychange', labelLookButton);
 
         lookButton.addEventListener('click', function () {
-            var next = currentLook() === 'night' ? 'day' : 'night';
-            var swap = function () {
-                applyLook(next);
-                labelLookButton();
-            };
-            try {
-                localStorage.setItem('look', next);
-            } catch (error) { /* storage is blocked; nothing to remember */ }
-
-            if (document.startViewTransition && !prefersReducedMotion) {
-                document.startViewTransition(swap);
-            } else {
-                swap();
-            }
+            change({ look: window.siteDisplay.isNight() ? 'day' : 'night' });
         });
         header.querySelector('.globalnav__inner').append(lookButton);
     }
@@ -217,8 +256,16 @@
     }
 
 
-    /* ---------- 5. Liquid glass ---------- */
+    /* ---------- 5. Other files ---------- */
+    // The page is complete without them, so a failed download is ignored.
+    function load(file) {
+        import(new URL(file, here).href).catch(function () {});
+    }
+
     if (here && !alwaysDark) {
-        import(new URL('glass.js', here).href).catch(function () { /* the frosted glass stays */ });
+        load('glass.js');
+        if (canSwitch) {
+            load('display.js');
+        }
     }
 })();

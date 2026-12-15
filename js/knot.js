@@ -69,7 +69,19 @@ function buildKnot() {
 }
 
 
-/* ---------- 2. Shaders ---------- */
+/* ---------- 2. Colors and shaders ---------- */
+// For each color scheme. Night: the dark body, its lit side, the glowing edge
+// and the brightest part of that edge. Daylight: the horizon reflected in the
+// chrome, and the dark line above it.
+const COLORS = {
+    lime: { body: '#0f1216', side: '#3a434d', edge: '#c8ff3e', hot: '#c8ff3e', horizon: '#f08a5d', line: '#4a4d46' },
+    electric: { body: '#05071a', side: '#1b2a78', edge: '#2046ff', hot: '#cfe9ff', horizon: '#4f74ff', line: '#1d2550' },
+    coral: { body: '#16090c', side: '#572a30', edge: '#ff5a48', hot: '#ffd9c4', horizon: '#e8575c', line: '#53282c' }
+};
+const PARTS = Object.keys(COLORS.lime);
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const palette = (scheme) => PARTS.flatMap((part) => rgb((COLORS[scheme] || COLORS.lime)[part]));
+
 const VERTEX = `
 attribute vec3 position;
 attribute vec3 normal;
@@ -87,19 +99,20 @@ void main() {
 const FRAGMENT = `
 precision highp float;
 varying vec3 facing;
-uniform float night;   // 0 Daylight, 1 Night
+uniform float night;      // 0 Daylight, 1 Night
+uniform vec3 colors[6];   // body, side, edge, hot, horizon, line
 
 vec3 nightColor(vec3 n, float light) {
-    vec3 color = mix(vec3(0.059, 0.071, 0.086), vec3(0.227, 0.263, 0.302), light * 0.9);
+    vec3 color = mix(colors[0], colors[1], light * 0.9);
     float edge = min(1.0, pow(1.0 - abs(n.z), 2.4) * 1.05);
-    color = mix(color, vec3(0.784, 1.0, 0.243), edge);
+    color = mix(color, mix(colors[2], colors[3], edge * edge * edge), edge);
     return mix(color, vec3(1.0), pow(light, 28.0) * 0.8);
 }
 
 vec3 dayColor(vec3 n, float light) {
     float t = -n.y * 2.0 * n.z - n.y * 0.35;   // where the reflection lands, from ground to sky
-    vec3 color = mix(vec3(0.639, 0.651, 0.616), vec3(0.941, 0.541, 0.365), smoothstep(-0.55, -0.12, t));
-    color = mix(color, vec3(0.290, 0.302, 0.275), smoothstep(-0.12, 0.02, t));
+    vec3 color = mix(vec3(0.639, 0.651, 0.616), colors[4], smoothstep(-0.55, -0.12, t));
+    color = mix(color, colors[5], smoothstep(-0.12, 0.02, t));
     color = mix(color, vec3(0.843, 0.851, 0.824), smoothstep(0.02, 0.3, t));
     color = mix(color, vec3(1.0), smoothstep(0.3, 0.8, t));
     color = mix(color, mix(vec3(0.553, 0.565, 0.533), vec3(1.0), light), 0.22);
@@ -145,13 +158,13 @@ function run() {
 
     const turnAt = gl.getUniformLocation(program, 'turn');
     const nightAt = gl.getUniformLocation(program, 'night');
-    const lookIsNight = () => {
-        const look = document.documentElement.dataset.look;
-        return look ? look === 'night' : systemDark.matches;
-    };
+    const colorsAt = gl.getUniformLocation(program, 'colors');
+    // main.js, which runs first, keeps the visitor's choices
+    const { isNight, scheme } = window.siteDisplay;
 
     let time = 0;
-    let night = lookIsNight() ? 1 : 0;
+    let night = isNight() ? 1 : 0;
+    let colors = palette(scheme());
     let onScreen = true;
     let last = 0;
     let request = 0;
@@ -169,6 +182,7 @@ function run() {
         };
         gl.uniformMatrix3fv(turnAt, false, [...column(1, 0, 0), ...column(0, 1, 0), ...column(0, 0, 1)]);
         gl.uniform1f(nightAt, night);
+        gl.uniform3fv(colorsAt, colors);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -179,15 +193,18 @@ function run() {
         request = 0;
         const step = Math.min(0.05, (now - last) / 1000);
         last = now;
-        const goal = lookIsNight() ? 1 : 0;
+        const goal = isNight() ? 1 : 0;
+        const goalColors = palette(scheme());
 
         if (still.matches) {
             night = goal;
+            colors = goalColors;
             draw();
             return;
         }
         time += step;
         night += Math.sign(goal - night) * Math.min(Math.abs(goal - night), step * 2.5);
+        colors = colors.map((value, i) => value + (goalColors[i] - value) * Math.min(1, step * 6));
         draw();
         if (onScreen) {
             request = requestAnimationFrame(frame);
@@ -214,7 +231,7 @@ function run() {
         }
     }).observe(canvas);
 
-    document.addEventListener('lookchange', start);
+    document.addEventListener('displaychange', start);
     systemDark.addEventListener('change', start);
     still.addEventListener('change', start);
 }
