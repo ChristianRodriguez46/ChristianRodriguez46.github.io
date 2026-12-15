@@ -439,10 +439,8 @@ main:focus {
         pointer-events: none;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-        &::after {
-            animation: shine 6s 1.5s ease-in-out infinite;
-        }
+    &::after {
+        animation: shine 6s 1.5s ease-in-out infinite;
     }
 }
 
@@ -945,10 +943,8 @@ main:focus {
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .intro__title span {
-        animation: title-light 2.2s 0.5s ease-in-out backwards;
-    }
+.intro__title span {
+    animation: title-light 2.2s 0.5s ease-in-out backwards;
 }
 
 @keyframes title-light {
@@ -1271,13 +1267,11 @@ main:focus {
 
 /* Entrance: the main lines of a page rise into place once. They start
    mostly visible, so nothing is ever hidden if a script or style is slow. */
-@media (prefers-reduced-motion: no-preference) {
-    [data-animate] {
-        animation: rise 0.7s var(--ease) backwards;
+[data-animate] {
+    animation: rise 0.7s var(--ease) backwards;
 
-        & + [data-animate] {
-            animation-delay: 0.07s;
-        }
+    & + [data-animate] {
+        animation-delay: 0.07s;
     }
 }
 
@@ -1286,6 +1280,124 @@ main:focus {
         opacity: 0.35;
         transform: translateY(16px);
     }
+}
+
+/* Full motion: sections settle into place as they scroll into view. They only
+   move, they never fade, so the text can always be read. Browsers without
+   scroll-driven animation (Firefox) show them in place. */
+@supports (animation-timeline: view()) {
+    :root[data-motion="full"] :is(.showcase, .rows li, .profile > *, .section__title) {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+    }
+}
+
+@keyframes settle {
+    from {
+        translate: 0 48px;
+    }
+}
+
+/* Full motion: project cards in 3D. js/cards.js adds .is-3d and sets the two
+   angles; here each part of the card gets its own depth. */
+.showcase.is-3d {
+    overflow: visible;
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: box-shadow 0.4s var(--ease);
+
+    & .showcase__art {
+        border-radius: var(--radius-tile) 0 0 var(--radius-tile);
+        transform-style: preserve-3d;
+
+        & > img {
+            border-radius: inherit;
+        }
+
+        @media (max-width: 833px) {
+            border-radius: var(--radius-tile) var(--radius-tile) 0 0;
+        }
+    }
+
+    &.showcase--flip .showcase__art {
+        @media (min-width: 834px) {
+            border-radius: 0 var(--radius-tile) var(--radius-tile) 0;
+        }
+    }
+
+    & .showcase__text {
+        transform-style: preserve-3d;
+    }
+
+    /* The layers of the Breakaway picture: ice, net, puck */
+    & .showcase__layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 42% 70%;
+        pointer-events: none;
+    }
+
+    & .showcase__layer--net,
+    & .showcase__layer--puck,
+    & .showcase__title,
+    & .showcase__text > p,
+    & .actions,
+    & .word-slots li {
+        transition: transform 0.45s var(--ease);
+    }
+
+    &:hover,
+    &:has(:focus-visible) {
+        box-shadow: 0 36px 70px -34px rgb(0 0 0 / 0.55);
+
+        & .showcase__layer--net {
+            transform: translateZ(22px);
+        }
+
+        & .showcase__layer--puck {
+            transform: translateZ(48px);
+        }
+
+        & .showcase__title {
+            transform: translateZ(44px);
+        }
+
+        & .showcase__text > p {
+            transform: translateZ(26px);
+        }
+
+        & .actions {
+            transform: translateZ(56px);
+        }
+
+        /* Hangman's letters lift one after another */
+        & .word-slots li {
+            transform: translateZ(50px) translateY(-6px);
+            transition-delay: calc(var(--n, 0) * 45ms);
+        }
+    }
+
+    &:hover .showcase__art--photo img {
+        scale: none;
+    }
+}
+
+.word-slots li {
+    &:nth-child(2) { --n: 1; }
+    &:nth-child(3) { --n: 2; }
+    &:nth-child(4) { --n: 3; }
+    &:nth-child(5) { --n: 4; }
+    &:nth-child(6) { --n: 5; }
+    &:nth-child(7) { --n: 6; }
+}
+
+/* A tilted card may reach past the edge of the window */
+main {
+    overflow-x: clip;
 }
 
 /* Hangman picture: the word, with the guessed letters in the accent color */
@@ -1361,17 +1473,37 @@ main:focus {
 
 
 /* ---------- 7. Motion preferences and high-contrast mode ---------- */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+/* main.js sets data-motion on <html> to full, calm or off, from the visitor's
+   choice or else from the device. Effects marked "Full motion" need "full";
+   everything else runs unless it is "off". */
+:root[data-motion="off"] {
+    scroll-behavior: auto;
+
+    & *,
+    & *::before,
+    & *::after {
+        transition: none !important;
+        animation: none !important;
     }
 
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-delay: 0s !important;
+    &::view-transition-group(*),
+    &::view-transition-old(*),
+    &::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* The same without JavaScript, and until main.js has run */
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-motion]) {
+        scroll-behavior: auto;
+
+        & *,
+        & *::before,
+        & *::after {
+            transition: none !important;
+            animation: none !important;
+        }
     }
 }
 

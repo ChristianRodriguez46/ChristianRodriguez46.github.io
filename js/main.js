@@ -16,7 +16,8 @@
      4. Course bar        highlights the course you are looking at in the
                           sticky course bar (coursework page only).
      5. Other files       loads js/glass.js (liquid glass) and js/display.js
-                          (the accessibility and colors panel).
+                          (the accessibility and colors panel) and
+                          js/cards.js (3D project cards).
 
    Every part checks that its elements exist first, so the same file works
    on every page. Animation is all CSS (style/main.css), and the pages read
@@ -38,7 +39,6 @@
 
     var root = document.documentElement;
     var here = document.currentScript ? document.currentScript.src : '';
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var header = document.querySelector('.globalnav');
     var alwaysDark = Boolean(header && header.classList.contains('globalnav--dark'));
 
@@ -50,9 +50,10 @@
     // under "display". A setting that isn't there follows the device.
     // Pages whose <head> I write by hand also put them back there, before the
     // first paint; on the generated lab pages it happens here.
-    var SETTINGS = ['scheme', 'look', 'text', 'vision', 'contrast', 'links', 'spacing'];
+    var SETTINGS = ['scheme', 'look', 'text', 'vision', 'contrast', 'links', 'spacing', 'motion'];
     var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     var systemContrast = window.matchMedia('(prefers-contrast: more)');
+    var systemStill = window.matchMedia('(prefers-reduced-motion: reduce)');
     var canSwitch = Boolean(window.CSS && CSS.supports('color', 'light-dark(#fff, #000)'));
 
     function saved() {
@@ -75,6 +76,17 @@
         if (systemContrast.matches && !choices.contrast) {
             root.dataset.contrast = 'more';
         }
+        // Motion: full, calm or off. A device that asks for less motion gets none.
+        if (!choices.motion) {
+            root.dataset.motion = systemStill.matches ? 'off' : 'full';
+        }
+        // Pictures that come in every color scheme: .../lime-day.webp and so on
+        document.querySelectorAll('[data-scheme-picture]').forEach(function (image) {
+            var file = image.getAttribute('src').replace(/[a-z]+(?=-(day|night)\.webp$)/, window.siteDisplay.scheme());
+            if (file !== image.getAttribute('src')) {
+                image.setAttribute('src', file);
+            }
+        });
         var canvas = getComputedStyle(document.body).backgroundColor;
         document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
             meta.content = canvas;
@@ -94,7 +106,7 @@
             localStorage.setItem('display', JSON.stringify(kept));
         } catch (error) { /* storage is blocked: the choice lasts for this page */ }
 
-        if (document.startViewTransition && !prefersReducedMotion) {
+        if (document.startViewTransition && root.dataset.motion !== 'off') {
             document.startViewTransition(function () {
                 apply(kept);
             });
@@ -119,9 +131,14 @@
 
     if (alwaysDark) {
         // The games have their own design: only the colors of their bar follow
-        apply({ scheme: saved().scheme });
+        apply({ scheme: saved().scheme, motion: saved().motion });
     } else if (canSwitch) {
         apply(saved());
+        [systemContrast, systemStill].forEach(function (setting) {
+            setting.addEventListener('change', function () {
+                apply(saved());
+            });
+        });
     }
 
     if (header && !alwaysDark && canSwitch) {
@@ -246,7 +263,7 @@
         var barObserver = highlight(Array.prototype.slice.call(bar.querySelectorAll('a')), function (link) {
             bar.scrollTo({
                 left: link.offsetLeft - bar.clientWidth / 2 + link.clientWidth / 2,
-                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                behavior: root.dataset.motion === 'off' ? 'auto' : 'smooth'
             });
         });
         // Back at the page intro, no course is current.
@@ -266,6 +283,20 @@
         load('glass.js');
         if (canSwitch) {
             load('display.js');
+        }
+
+        // The 3D cards: only with full motion, and only where there is a pointer
+        // to follow. Phones never download them.
+        var hasPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        var loadCards = function () {
+            if (root.dataset.motion === 'full') {
+                document.removeEventListener('displaychange', loadCards);
+                load('cards.js');
+            }
+        };
+        if (hasPointer && document.querySelector('.showcase')) {
+            document.addEventListener('displaychange', loadCards);
+            loadCards();
         }
     }
 })();

@@ -22,6 +22,7 @@ const GROUPS = [
     ['scheme', 'Colors', [['', 'Lime'], ['electric', 'Electric'], ['coral', 'Coral']]],
     ['look', 'Light or dark', [['', 'Device'], ['day', 'Light'], ['night', 'Dark']]],
     ['text', 'Text size', [['', '100%'], ['115', '115%'], ['130', '130%'], ['150', '150%']]],
+    ['motion', 'Motion', [['full', 'Full'], ['calm', 'Reduced'], ['off', 'None']]],
     ['vision', 'Color vision', [['', 'Standard'], ['redgreen', 'Red-green'], ['blueyellow', 'Blue-yellow'], ['gray', 'No color']],
         'Red-green uses the Electric colors and Blue-yellow uses Coral, because those stay easy to tell apart.']
 ];

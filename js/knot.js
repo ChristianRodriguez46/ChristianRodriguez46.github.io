@@ -14,13 +14,14 @@
      3. Running   one frame per screen refresh, only while the knot is on
                   screen and the tab is visible.
 
-   Visitors who ask for reduced motion get one still picture. Without WebGL
+   With motion turned off, or a device that asks for less motion, it is one
+   still picture. Without WebGL
    the canvas stays empty and the rest of the page is unaffected.
    ============================================================= */
 
 const canvas = document.querySelector('.knot');
 const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = () => document.documentElement.dataset.motion;   // full, calm or off; see main.js
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 
@@ -168,9 +169,12 @@ function run() {
     let onScreen = true;
     let last = 0;
     let request = 0;
+    let lean = [0, 0];       // how far the knot leans toward the pointer and the scroll
+    let leanGoal = [0, 0];
 
     function draw() {
-        const [a, b, c] = [time * 0.12, time * 0.35, 0.55];   // turns around z, y and x
+        // Turns around z, y and x
+        const [a, b, c] = [time * 0.12, time * 0.35 + lean[0], 0.55 + lean[1]];
         const [cz, sz, cy, sy, cx, sx] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)];
         // Column by column: where the x, y and z axes end up
         const column = (x, y, z) => {
@@ -196,13 +200,15 @@ function run() {
         const goal = isNight() ? 1 : 0;
         const goalColors = palette(scheme());
 
-        if (still.matches) {
+        if (motion() === 'off') {
             night = goal;
             colors = goalColors;
             draw();
             return;
         }
         time += step;
+        const target = motion() === 'full' ? leanGoal : [0, 0];
+        lean = lean.map((value, i) => value + (target[i] - value) * Math.min(1, step * 4));
         night += Math.sign(goal - night) * Math.min(Math.abs(goal - night), step * 2.5);
         colors = colors.map((value, i) => value + (goalColors[i] - value) * Math.min(1, step * 6));
         draw();
@@ -233,7 +239,19 @@ function run() {
 
     document.addEventListener('displaychange', start);
     systemDark.addEventListener('change', start);
-    still.addEventListener('change', start);
+
+    // Full motion: the knot leans toward the pointer and rolls as the page scrolls
+    let pointer = [0, 0];
+    const follow = () => {
+        leanGoal = [pointer[0] * 0.9, pointer[1] * 0.5 + scrollY / innerHeight * 1.6];
+    };
+    addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'touch') {
+            pointer = [event.clientX / innerWidth - 0.5, event.clientY / innerHeight - 0.5];
+            follow();
+        }
+    }, { passive: true });
+    addEventListener('scroll', follow, { passive: true });
 }
 
 if (gl) {

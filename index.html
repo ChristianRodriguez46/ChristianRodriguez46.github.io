@@ -85,9 +85,10 @@
 
             <article class="showcase" aria-labelledby="tile-breakaway">
                 <div class="showcase__art showcase__art--photo" aria-hidden="true">
-                    <!-- One picture for each look (rendered by blender/breakaway_net.py); only the one on show is downloaded -->
-                    <img class="look-day" src="images/breakaway-day.webp" alt="" width="1400" height="1008" loading="lazy">
-                    <img class="look-night" src="images/breakaway-night.webp" alt="" width="1400" height="1008" loading="lazy">
+                    <!-- One picture for each look (rendered by blender/breakaway_net.py); only the one on show is downloaded.
+                         main.js swaps in the chosen color scheme; js/cards.js animates the puck -->
+                    <img class="look-day" data-scheme-picture src="images/breakaway/lime-day.webp" alt="" width="1400" height="1008" loading="lazy">
+                    <img class="look-night" data-scheme-picture src="images/breakaway/lime-night.webp" alt="" width="1400" height="1008" loading="lazy">
                 </div>
                 <div class="showcase__text">
                     <h2 class="showcase__title" id="tile-breakaway">Breakaway</h2>
