@@ -85,24 +85,21 @@
 
         & a {
             display: block;
-            padding: 6px 11px;
-            font-size: 13px;
+            padding: 9px 11px;
+            font-size: 14px;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
             color: var(--ink);
             border-radius: var(--radius-pill);
-            opacity: 0.8;
-            transition: background-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+            transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 
             &:hover {
-                opacity: 1;
                 text-decoration: none;
                 background: var(--fill);
             }
 
             /* The course currently on screen (set by main.js) */
             &[aria-current="location"] {
-                opacity: 1;
                 color: var(--on-action);
                 background: var(--action);
             }
@@ -113,30 +110,31 @@
 
 /* ---------- 2. Page intro ---------- */
 .cw-hero {
-    padding: clamp(60px, 9vw, 112px) var(--gutter) clamp(44px, 6vw, 72px);
-    text-align: center;
+    width: min(var(--content), 100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 60px);
 
     & .cw-hero__title {
-        font-family: var(--font-display);
-        font-size: clamp(48px, 8vw, 80px);
-        font-weight: 600;
-        line-height: 1.05;
+        font-family: var(--font-title);
+        font-size: calc(clamp(42px, 7.4vw, 96px) * var(--title-scale));
+        font-weight: var(--title-weight);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
     }
 
     & .cw-hero__lede {
         max-width: 30em;
-        margin: 18px auto 0;
-        font-size: clamp(19px, 2.2vw, 24px);
-        line-height: 1.33;
-        color: var(--ink);
+        margin-top: 16px;
+        font-size: clamp(19px, 1.8vw, 22px);
+        line-height: 1.45;
         text-wrap: pretty;
     }
 
     & .cw-hero__note {
-        max-width: 36em;
-        margin: 14px auto 0;
-        font-size: 15px;
-        line-height: 1.47;
+        max-width: 44em;
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.55;
         color: var(--ink-2);
         text-wrap: pretty;
     }
@@ -145,8 +143,7 @@
 
 /* ---------- 3. Course cards ---------- */
 .courses {
-    padding: clamp(28px, 4vw, 48px) var(--gutter) clamp(80px, 10vw, 120px);
-    background: var(--canvas-alt);
+    padding: 0 var(--gutter) clamp(64px, 9vw, 112px);
 
     & .courses__list {
         display: grid;
@@ -202,7 +199,7 @@
 
         & li {
             padding: 4px 11px;
-            font-size: 12px;
+            font-size: 13px;
             color: var(--ink-2);
             border: 1px solid var(--hairline);
             border-radius: var(--radius-pill);
@@ -262,7 +259,7 @@
             flex: none;
             width: 7px;
             height: 7px;
-            background: #ff9f0a;
+            background: var(--accent);
             border-radius: 50%;
             transform: translateY(-1px);
         }
@@ -322,7 +319,7 @@
     }
 
     & .lab__label {
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         color: var(--ink-2);
     }
@@ -338,17 +335,17 @@
         flex: none;
         margin-right: 12px;
         padding: 5px 12px;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         color: var(--link);
-        border: 1px solid currentColor;
+        border: 1.5px solid currentColor;
         border-radius: var(--radius-pill);
 
         &:hover {
             text-decoration: none;
             color: var(--on-action);
-            background: var(--action);
-            border-color: var(--action);
+            background: var(--action-hover);
+            border-color: var(--action-hover);
         }
     }
 }
@@ -378,10 +375,9 @@
 
 /* ---------- 6. Lab answers (Linux answers page) ---------- */
 /* The long course title needs a smaller size than "Coursework" */
-.cw-hero__title--long {
+.cw-hero .cw-hero__title--long {
     max-width: 14em;
-    margin: 0 auto;
-    font-size: clamp(36px, 6vw, 64px);
+    font-size: calc(clamp(36px, 6vw, 72px) * var(--title-scale));
     text-wrap: balance;
 }
 
@@ -526,6 +522,10 @@
 /* ---------- 7. Lab pages ---------- */
 /* One page per lab: intro, then sections separated by thin lines */
 .labpage {
+    /* Code, command blocks and notes sit right on the page here, not on a
+       card, so they need a stronger background */
+    --card-inner: var(--fill);
+
     max-width: calc(860px + 2 * var(--gutter));
     margin: 0 auto;
     padding: clamp(24px, 4vw, 44px) var(--gutter) clamp(72px, 9vw, 112px);
@@ -742,7 +742,7 @@ li > .shell {
     max-width: 46em;
     margin-top: 20px;
     padding: 18px 22px;
-    background: color-mix(in srgb, var(--action) 9%, var(--canvas));
+    background: color-mix(in srgb, var(--accent) 10%, var(--canvas));
     border-radius: 14px;
 
     & p {
@@ -865,7 +865,7 @@ li > .shell {
         & b {
             flex: 1;
             margin-right: 50px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 500;
             text-align: center;
             color: #a1a1a6;
