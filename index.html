@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Rodriguez | Portfolio</title>
-    <meta name="description" content="Portfolio of Christian Rodriguez: projects, coursework and contact information.">
+    <meta name="description" content="Christian Rodriguez, Computer Science graduate from CSU Bakersfield. Web apps, browser games, research and coursework.">
     <meta name="theme-color" content="#eceee9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
     <!-- Applies the look the visitor chose earlier (see js/main.js) before anything is drawn -->
@@ -55,143 +55,133 @@
 
     <main id="main" role="main" tabindex="-1">
 
-        <!-- ========= HERO ========= -->
-        <section id="home" class="hero" role="region" aria-labelledby="hero-title">
-            <img class="hero__icon" src="images/logo.svg" alt="" width="128" height="128" data-animate="icon">
-            <h1 class="hero__title" id="hero-title" data-animate>
-                Hello, I'm <span class="hero__name">Christian Rodriguez</span>
-            </h1>
-            <p class="hero__lede" data-animate>
-                Welcome to my personal website where I share projects, research, and my journey
-                in data science and full-stack development.
-            </p>
-            <div class="hero__actions" data-animate>
-                <a href="#explore" class="button">Learn more</a>
-                <a href="#contact" class="link-chevron">Get in touch</a>
+        <!-- ========= INTRO ========= -->
+        <section id="home" class="intro" role="region" aria-labelledby="intro-title">
+            <div class="intro__text">
+                <p class="intro__tag" data-animate>Computer Science graduate, CSU Bakersfield</p>
+                <h1 class="intro__title" id="intro-title" data-animate>Christian <span>Rodriguez</span></h1>
+                <p class="intro__lede" data-animate>I build web apps, with a focus on the backend, and browser games.</p>
+                <div class="actions" data-animate>
+                    <a class="button button--shine" href="#explore">See my work</a>
+                    <a class="button button--secondary" href="resume/Christian_Rodriguez_Resume.pdf" target="_blank"
+                        rel="noopener">CV (PDF)</a>
+                </div>
+            </div>
+            <div class="intro__stage">
+                <!-- Decorative: js/knot.js draws a slowly turning 3D knot here -->
+                <canvas class="knot" aria-hidden="true"></canvas>
+                <div class="intro__card glass">
+                    <p><strong>Looking for work</strong> Entry-level roles in backend web development, data analytics
+                        and AI.</p>
+                    <a class="link-arrow" href="#contact">Get in touch</a>
+                </div>
             </div>
         </section>
 
-        <!-- ========= EXPLORE TILES ========= -->
-        <section id="explore" class="tiles" role="region" aria-label="Explore my work">
-            <ul class="tiles__grid" role="list">
+        <!-- ========= WORK ========= -->
+        <!-- data-nav: keeps "Home" lit in the navigation while this section is on screen -->
+        <section id="explore" class="section" data-nav="home" role="region" aria-labelledby="work-title">
+            <h2 class="section__title" id="work-title">Work</h2>
 
+            <article class="showcase" aria-labelledby="tile-breakaway">
+                <div class="showcase__art" aria-hidden="true">
+                    <svg class="rink-art" viewBox="0 0 360 230" focusable="false">
+                        <rect class="rink-art__ice" x="3" y="3" width="354" height="224" rx="48"/>
+                        <path class="rink-art__crease" d="M142 60 A38 38 0 0 0 218 60 Z"/>
+                        <circle class="rink-art__circle" cx="88" cy="128" r="30"/>
+                        <circle class="rink-art__circle" cx="272" cy="128" r="30"/>
+                        <circle class="rink-art__dot" cx="88" cy="128" r="5"/>
+                        <circle class="rink-art__dot" cx="272" cy="128" r="5"/>
+                        <line class="rink-art__goal-line" x1="4" y1="60" x2="356" y2="60"/>
+                        <rect class="rink-art__net" x="158" y="38" width="44" height="22" rx="3"/>
+                        <line class="rink-art__blue-line" x1="4" y1="192" x2="356" y2="192"/>
+                    </svg>
+                </div>
+                <div class="showcase__text">
+                    <h2 class="showcase__title" id="tile-breakaway">Breakaway</h2>
+                    <p>A hockey shootout against an AI goalie that gets harder each round. Built with plain JavaScript
+                        and Canvas, with keyboard and touch controls.</p>
+                    <div class="actions">
+                        <a class="button" href="./Projects/Breakaway/">Play Breakaway</a>
+                        <a class="link-arrow" href="./Projects/Breakaway/about.html">About this project</a>
+                        <a class="link-arrow" href="https://github.com/ChristianRodriguez46/Breakaway">View code</a>
+                    </div>
+                </div>
+            </article>
+
+            <ul class="rows" role="list">
                 <li>
-                    <article class="tile tile--contrast tile--wide" role="article" aria-labelledby="tile-coursework">
-                        <h2 class="tile__title" id="tile-coursework">Coursework</h2>
-                        <p class="tile__lede">Labs and projects from thirteen computer science courses at CSU
-                            Bakersfield.</p>
-                        <div class="tile__actions">
-                            <a class="button" href="./Coursework/">Browse coursework</a>
-                            <a class="link-chevron"
-                                href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Coursework">View
-                                on GitHub</a>
-                        </div>
-                        <!-- Decorative: the course numbers -->
-                        <div class="tile__art" aria-hidden="true">
-                            <ul class="course-cloud">
-                                <li>2010</li><li>2020</li><li>2650</li><li>2680</li><li>3120</li>
-                                <li>3350</li><li>3390</li><li>3500</li><li>3560</li>
-                                <li>3600</li><li>3620</li><li>3640</li><li>3680</li>
-                            </ul>
-                        </div>
+                    <article class="row" aria-labelledby="row-research">
+                        <h2 class="row__title" id="row-research">Research</h2>
+                        <p class="row__text">Co-author of a peer-reviewed article in <cite>Environmental Research:
+                            Health</cite> on how air pollution exposure differs by income across California counties. I
+                            wrote R code to combine and clean the EPA pollution data.</p>
+                        <p class="row__links">
+                            <a class="link-arrow row__main" href="https://doi.org/10.1088/2752-5309/ae4134">Read the article</a>
+                        </p>
                     </article>
                 </li>
-
                 <li>
-                    <article class="tile" role="article" aria-labelledby="tile-breakaway">
-                        <h2 class="tile__title" id="tile-breakaway">Breakaway</h2>
-                        <p class="tile__lede">A top-down hockey shootout against an AI goalie, drawn with JavaScript and Canvas.</p>
-                        <div class="tile__actions">
-                            <a class="button" href="./Projects/Breakaway/">Play Breakaway</a>
-                            <a class="link-chevron"
-                                href="https://github.com/ChristianRodriguez46/Breakaway">View
-                                code</a>
-                        </div>
-                        <!-- Decorative: one end of a rink; keeps its ice colors in both themes (see main.css) -->
-                        <div class="tile__art" aria-hidden="true">
-                            <svg class="rink-art" viewBox="0 0 360 230" aria-hidden="true" focusable="false">
-                                <rect class="rink-art__ice" x="3" y="3" width="354" height="224" rx="48"/>
-                                <path class="rink-art__crease" d="M142 60 A38 38 0 0 0 218 60 Z"/>
-                                <circle class="rink-art__circle" cx="88" cy="128" r="30"/>
-                                <circle class="rink-art__circle" cx="272" cy="128" r="30"/>
-                                <circle class="rink-art__dot" cx="88" cy="128" r="5"/>
-                                <circle class="rink-art__dot" cx="272" cy="128" r="5"/>
-                                <line class="rink-art__goal-line" x1="4" y1="60" x2="356" y2="60"/>
-                                <rect class="rink-art__net" x="158" y="38" width="44" height="22" rx="3"/>
-                                <line class="rink-art__blue-line" x1="4" y1="192" x2="356" y2="192"/>
-                            </svg>
-                        </div>
+                    <article class="row" aria-labelledby="row-coursework">
+                        <h2 class="row__title" id="row-coursework">Coursework</h2>
+                        <p class="row__text">Every lab and project from my computer science courses, from operating
+                            systems and networks to server-side web and AI. Each page explains what the program does,
+                            what I wrote and how to run it.</p>
+                        <p class="row__links">
+                            <a class="link-arrow row__main" href="./Coursework/">Browse coursework</a>
+                            <a class="link-arrow"
+                                href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Coursework"
+                                aria-label="View code for the coursework">View code</a>
+                        </p>
                     </article>
                 </li>
-
                 <li>
-                    <article class="tile" role="article" aria-labelledby="tile-hangman">
-                        <h2 class="tile__title" id="tile-hangman">Hangman</h2>
-                        <p class="tile__lede">A word-guessing game built with HTML, CSS and JavaScript.</p>
-                        <div class="tile__actions">
-                            <a class="button" href="./Projects/Hangman/">Play Hangman</a>
-                            <a class="link-chevron"
-                                href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Projects/Hangman">View
-                                code</a>
-                        </div>
-                        <!-- Decorative: main.js fills in the blank letters -->
-                        <div class="tile__art" aria-hidden="true">
-                            <ul class="word-slots">
-                                <li>H</li>
-                                <li class="is-blank" data-letter="A"></li>
-                                <li>N</li>
-                                <li>G</li>
-                                <li>M</li>
-                                <li class="is-blank" data-letter="A"></li>
-                                <li>N</li>
-                            </ul>
-                        </div>
+                    <article class="row" aria-labelledby="row-hangman">
+                        <h2 class="row__title" id="row-hangman">Hangman</h2>
+                        <p class="row__text">A word-guessing game built with HTML, CSS and JavaScript.</p>
+                        <p class="row__links">
+                            <a class="link-arrow row__main" href="./Projects/Hangman/">Play Hangman</a>
+                            <a class="link-arrow"
+                                href="https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/tree/main/Projects/Hangman"
+                                aria-label="View code for Hangman">View code</a>
+                        </p>
                     </article>
                 </li>
-
             </ul>
         </section>
 
         <!-- ========= ABOUT ========= -->
-        <!-- Who I am, what this site is for, and what I am looking for -->
-        <section id="about" class="band band--alt" role="region" aria-labelledby="about-title">
-            <h2 class="band__title" id="about-title">About me</h2>
-            <p class="band__body">
-                I'm a Computer Science student at California State University, Bakersfield, with a
-                concentration in Information Systems, graduating in Fall 2026. My focus is backend web
-                development and databases: PHP and MySQL applications, REST and JSON APIs, and setting up
-                and running Linux web servers.
-            </p>
-            <p class="band__body">
-                This site shows the work I have done throughout my years in school. Every lab and project
-                from my computer science courses has its own page that explains what the program does, what
-                I wrote, and how to build and run it, with a link to the code. You will also find my
-                personal projects and my CV. Outside of class I have done undergraduate research with R and
-                local language models, including a co-authored, peer-reviewed article on air pollution
-                exposure.
-            </p>
-            <p class="band__body">
-                Many of these programs were written for class, so some of them can be improved. When I have
-                time, I plan to go back and improve them so they are cleaner, easier to use, and a better
-                example of what I can build.
-            </p>
-            <div class="band__actions">
-                <a class="button" href="./Coursework/">Browse coursework</a>
-                <a class="button button--secondary" href="https://doi.org/10.1088/2752-5309/ae4134">Read the article</a>
+        <section id="about" class="section about" role="region" aria-labelledby="about-title">
+            <h2 class="section__title" id="about-title">About</h2>
+            <div class="about__text">
+                <p>I graduated from California State University, Bakersfield in Fall 2026 with a degree in Computer
+                    Science and a concentration in Information Systems.</p>
+                <p>My focus is backend web development and databases: PHP and MySQL applications, REST and JSON APIs,
+                    and setting up and running Linux web servers.</p>
+                <p>I have also done undergraduate research with R and local language models.</p>
             </div>
+            <dl class="about__tools">
+                <div>
+                    <dt>Languages</dt>
+                    <dd>PHP, JavaScript, SQL, Python, R, C++, C, Bash, HTML and CSS</dd>
+                </div>
+                <div>
+                    <dt>Web and servers</dt>
+                    <dd>MySQL, REST and JSON APIs, Linux, Apache</dd>
+                </div>
+                <div>
+                    <dt>Data and AI</dt>
+                    <dd>R Shiny, ggplot2, PyTorch, Hugging Face Transformers, LangChain</dd>
+                </div>
+            </dl>
         </section>
 
         <!-- ========= CONTACT ========= -->
-        <section id="contact" class="band" role="region" aria-labelledby="contact-title">
-            <h2 class="band__title" id="contact-title">Contact</h2>
-            <p class="band__body">
-                Feel free to reach out by email at
-                <a href="mailto:crodriguez4643@gmail.com">crodriguez4643@gmail.com</a>.
-                You can also connect on GitHub or download my CV.
-            </p>
-            <div class="band__actions">
-                <a class="button" href="mailto:crodriguez4643@gmail.com">Send an email</a>
-                <a class="button button--secondary" href="https://github.com/ChristianRodriguez46">Open GitHub</a>
+        <section id="contact" class="section contact" role="region" aria-labelledby="contact-title">
+            <h2 class="section__title" id="contact-title">Contact</h2>
+            <a class="contact__mail" href="mailto:crodriguez4643@gmail.com">crodriguez4643<wbr>@gmail.com</a>
+            <div class="actions">
+                <a class="button button--secondary" href="https://github.com/ChristianRodriguez46">GitHub</a>
                 <!-- "download" saves the PDF under this file name instead of opening it -->
                 <a class="button button--secondary" href="resume/Christian_Rodriguez_Resume.pdf"
                     download="Christian_Rodriguez_CV.pdf">Download CV</a>
@@ -217,6 +207,7 @@
     </footer>
 
     <script src="js/main.js" defer></script>
+    <script src="js/knot.js" type="module"></script>
 </body>
 
 </html>
