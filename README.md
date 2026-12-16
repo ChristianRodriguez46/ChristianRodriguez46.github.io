@@ -83,7 +83,7 @@ What the repository contains:
 | Component | Details |
 | :--- | :--- |
 | **Architecture** | <ul><li>Static site hosted on GitHub Pages</li><li>Separate pages for the homepage, Projects, each project and every coursework lab</li><li>Plain HTML, CSS and JavaScript; no framework and no build step</li></ul> |
-| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Two looks, Daylight and Night: the visitor's system setting picks one and the button in the navigation changes it</li><li>Three color schemes: Electric (the default), Lime and Coral. The icon in the browser tab changes with them</li><li>Project cards that tilt in 3D, with a puck shot rendered in Blender that loads only when it is needed</li><li>Glass panels that bend the page behind them in Chrome, Edge and Opera, and are frosted in other browsers</li><li>A live 3D knot on the homepage, drawn with WebGL and no libraries</li><li>The same navigation bar on every page</li></ul> |
+| **Design** | <ul><li>Design tokens (colors, type, sizes) at the top of <code>style/main.css</code></li><li>Two looks, Daylight and Night: the visitor's system setting picks one and the button in the navigation changes it</li><li>Four color schemes: Midnight and Gold (the default), Ember, Aurora and Electric, chosen in the accessibility panel</li><li>Project cards that tilt in 3D, with a puck shot rendered in Blender that loads only when it is needed</li><li>Glass panels that bend the page behind them in Chrome, Edge and Opera, and are frosted in other browsers</li><li>A live 3D knot on the homepage, drawn with WebGL and no libraries</li><li>The same navigation bar on every page</li></ul> |
 | **Code quality** | <ul><li>Every file starts with a comment block listing its sections and common problems to check</li><li>Breakaway keeps its game rules in plain modules separate from browser code, with JSDoc types checked by TypeScript</li></ul> |
 | **Documentation** | <ul><li>A README for every course and lab</li><li>Breakaway has docs for its physics, goalie AI, rules and browser code, a decisions document, a changelog and an iteration log</li></ul> |
 | **Testing** | <ul><li>Breakaway has unit, integration and statistics tests in its own repo, plus site checks that read this site's pages, all with Node's built-in test runner</li><li>GitHub Actions runs the site checks here on every push and pull request (<code>.github/workflows/breakaway-tests.yml</code>), and the game's repo runs its own tests</li></ul> |
@@ -131,10 +131,8 @@ What the repository contains:
     │   ├── apple-touch-icon.png
     │   ├── breakaway          (still and frames for each color scheme)
     │   ├── capk-directory     (senior project screenshots, sample data only)
-    │   ├── logo-coral.svg
-    │   ├── logo-lime.svg
     │   ├── logo.png
-    │   └── logo.svg           (Electric, the default)
+    │   └── logo.svg
     ├── index.html
     ├── js
     │   ├── cards.js

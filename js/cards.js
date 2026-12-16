@@ -96,7 +96,7 @@ function addShot(card) {
     const art = card.querySelector('.showcase__art--photo');
     const folder = new URL('../images/breakaway/', import.meta.url);
 
-    let version = '';      // the colors that are loaded, such as "lime-day"
+    let version = '';      // the colors that are loaded, such as "gold-day"
     let layers = null;
     let waiting = 0;
     let playing = false;

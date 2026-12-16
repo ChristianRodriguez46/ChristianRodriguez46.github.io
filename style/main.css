@@ -3,7 +3,7 @@
    Site-wide styles for christianrodriguez46.github.io
 
    Look and feel: two looks on one set of rules. Daylight is light
-   and Night is dark, each in three color schemes. They share the same layout,
+   and Night is dark, each in four color schemes. They share the same layout,
    glass navigation and rounded shapes. The visitor's system setting
    picks one, and the switch in the navigation changes it.
 
@@ -63,8 +63,9 @@
    side. By default the visitor's system setting decides. The look switch in
    the navigation overrides it by setting data-look on <html> (main.js).
 
-   There are three color schemes. Electric (black and blue) is the default and
-   sets every token; Lime and Coral, further down, replace only the colors.
+   There are four color schemes. Midnight and Gold is the default and sets
+   every token; Ember, Aurora and Electric, further down, replace only the
+   colors.
 
    Browsers from before May 2024 don't know light-dark(). They get the plain
    Daylight values in the first block and no switch. */
@@ -82,35 +83,35 @@
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
     /* Surfaces */
-    --canvas: #e8edf8;
-    --canvas-alt: #dbe3f4;
-    --card: #f7f9fe;
-    --card-inner: #e8edf8;
-    --fill: #d1dbf0;
-    --hairline: #bcc8e2;
+    --canvas: #fff5e1;
+    --canvas-alt: #f8eacd;
+    --card: #fffcf4;
+    --card-inner: #fbf1dd;
+    --fill: #f0e0bd;
+    --hairline: #dfcb9f;
 
     /* Text */
-    --ink: #070c26;
-    --ink-2: #48507a;
+    --ink: #0b1020;
+    --ink-2: #4f5468;
 
     /* Actions */
-    --action: #070c26;
-    --action-hover: #1a35e0;
+    --action: #0b1020;
+    --action-hover: #8a5520;
     --on-action: #ffffff;
-    --accent: #1a35e0;
-    --accent-light: #6f8dff;   /* the light that passes over the name */
-    --link: #1730cc;
+    --accent: #96591f;
+    --accent-light: #d1a450;   /* the light that passes over the name */
+    --link: #8a4f18;
 
     /* Glass: navigation bar, course bar and the card on the home page */
-    --glass: rgb(247 249 254 / 0.76);
+    --glass: rgb(255 252 244 / 0.76);
     --glass-rim: rgb(255 255 255 / 0.95);
-    --glass-rim-2: rgb(7 12 38 / 0.08);
+    --glass-rim-2: rgb(11 16 32 / 0.08);
     --glass-shadow: 0 10px 30px -14px rgb(14 16 13 / 0.35);
-    --glow: transparent;       /* light behind the 3D knot */
+    --glow: rgb(212 175 55 / 0.2);       /* light behind the 3D knot */
 
     /* Keyboard focus ring. Solid, not see-through: it has to stand out 3:1
        from whatever it sits on (WCAG 1.4.11). */
-    --focus: #1a35e0;
+    --focus: #96591f;
 
     /* Sizes */
     --bar-top: 12px;      /* gap above the floating navigation bar */
@@ -127,30 +128,30 @@
 
 @supports (color: light-dark(#fff, #000)) {
     :root {
-        --canvas: light-dark(#e8edf8, #03040c);
-        --canvas-alt: light-dark(#dbe3f4, #070a1a);
-        --card: light-dark(#f7f9fe, #0b1026);
-        --card-inner: light-dark(#e8edf8, #131a3a);
-        --fill: light-dark(#d1dbf0, #1c2552);
-        --hairline: light-dark(#bcc8e2, #243063);
+        --canvas: light-dark(#fff5e1, #0b1020);
+        --canvas-alt: light-dark(#f8eacd, #0f1529);
+        --card: light-dark(#fffcf4, #161d33);
+        --card-inner: light-dark(#fbf1dd, #1e2742);
+        --fill: light-dark(#f0e0bd, #2a3556);
+        --hairline: light-dark(#dfcb9f, #34405f);
 
-        --ink: light-dark(#070c26, #eef4ff);
-        --ink-2: light-dark(#48507a, #a3b1da);
+        --ink: light-dark(#0b1020, #f5f1e6);
+        --ink-2: light-dark(#4f5468, #a9afc2);
 
-        --action: light-dark(#070c26, #2a4cff);
-        --action-hover: light-dark(#1a35e0, #4564ff);
-        --on-action: #ffffff;
-        --accent: light-dark(#1a35e0, #62a5ff);
-        --accent-light: light-dark(#6f8dff, #e2f1ff);
-        --link: light-dark(#1730cc, #7ab4ff);
+        --action: light-dark(#0b1020, #d4af37);
+        --action-hover: light-dark(#8a5520, #e9cb6b);
+        --on-action: light-dark(#ffffff, #0b1020);
+        --accent: light-dark(#96591f, #d4af37);
+        --accent-light: light-dark(#d1a450, #fff0bd);
+        --link: light-dark(#8a4f18, #e0be52);
 
-        --glass: light-dark(rgb(247 249 254 / 0.76), rgb(11 16 38 / 0.72));
+        --glass: light-dark(rgb(255 252 244 / 0.76), rgb(22 29 51 / 0.72));
         --glass-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.32));
-        --glass-rim-2: light-dark(rgb(7 12 38 / 0.08), rgb(150 180 255 / 0.14));
+        --glass-rim-2: light-dark(rgb(11 16 32 / 0.08), rgb(233 203 107 / 0.16));
         --glass-shadow: 0 10px 30px -14px light-dark(rgb(14 16 13 / 0.35), rgb(0 0 0 / 0.8));
-        --glow: light-dark(rgb(80 120 255 / 0.16), rgb(24 56 255 / 0.42));
+        --glow: light-dark(rgb(212 175 55 / 0.2), rgb(212 175 55 / 0.16));
 
-        --focus: light-dark(#1a35e0, #8cbcff);
+        --focus: light-dark(#96591f, #e9cb6b);
 
         &[data-look="day"] {
             color-scheme: light;
@@ -161,56 +162,97 @@
         }
     }
 
-    /* Lime: lime on near-black at Night, vermilion on pale gray in Daylight */
-    :root[data-scheme="lime"]:not([data-vision="redgreen"], [data-vision="blueyellow"]) {
-        --canvas: light-dark(#eceee9, #0a0c0f);
-        --canvas-alt: light-dark(#e2e5de, #0f1317);
-        --card: light-dark(#f8f9f6, #14181d);
-        --card-inner: light-dark(#eceee9, #1d2228);
-        --fill: light-dark(#dcdfd7, #262c33);
-        --hairline: light-dark(#c6cac0, #2c333b);
+    /* Ember: wine into orange, as a blend behind the whole page. The blend runs
+       from --wash-from to --wash-to; every color here is readable on both. */
+    :root:is([data-scheme="ember"], [data-vision="blueyellow"]):not([data-vision="redgreen"]) {
+        --canvas: light-dark(#ffd08c, #3a0a1e);
+        --canvas-alt: light-dark(#ffc27c, #4a0f20);
+        --card: light-dark(#fff3df, #2b0716);
+        --card-inner: light-dark(#ffe8c8, #3d0f20);
+        --fill: light-dark(#ffd9a8, #54192a);
+        --hairline: light-dark(#e9a871, #7a3030);
 
-        --ink: light-dark(#0e100d, #eef1f4);
-        --ink-2: light-dark(#555a52, #a3acb6);
+        --ink: light-dark(#3a0a1e, #ffe9c7);
+        --ink-2: light-dark(#5e1a26, #ffddb0);
 
-        --action: light-dark(#0e100d, #c8ff3e);
-        --action-hover: light-dark(#b83208, #dcff8a);
-        --on-action: light-dark(#ffffff, #0a0c0f);
-        --accent: light-dark(#b83208, #c8ff3e);
-        --accent-light: light-dark(#ff8a5c, #f6ffdc);
-        --link: light-dark(#a82d06, #c8ff3e);
+        --action: light-dark(#3a0a1e, #ffb03b);
+        --action-hover: light-dark(#8f2108, #ffc873);
+        --on-action: light-dark(#ffffff, #2b0716);
+        --accent: light-dark(#861d06, #ffbe5c);
+        --accent-light: light-dark(#e2541c, #fff0cf);
+        --link: light-dark(#7a1a0a, #ffd68f);
 
-        --glass: light-dark(rgb(248 249 246 / 0.76), rgb(20 24 29 / 0.72));
-        --glass-rim-2: light-dark(rgb(14 16 13 / 0.08), rgb(255 255 255 / 0.1));
-        --glow: light-dark(transparent, rgb(200 255 62 / 0.1));
+        --glass: light-dark(rgb(255 243 223 / 0.76), rgb(43 7 22 / 0.72));
+        --glass-rim-2: light-dark(rgb(58 10 30 / 0.1), rgb(255 200 140 / 0.18));
+        --glow: light-dark(rgb(255 240 200 / 0.5), rgb(255 140 50 / 0.25));
 
-        --focus: light-dark(#b83208, #c8ff3e);
+        --focus: light-dark(#7a1a0a, #ffd68f);
+
+        --wash-from: light-dark(#ffe3a3, #3a0a1e);
+        --wash-to: light-dark(#ff9e6b, #9a300a);
     }
 
-    /* Coral: wine and coral on warm ground */
-    :root:is([data-scheme="coral"], [data-vision="blueyellow"]):not([data-vision="redgreen"]) {
-        --canvas: light-dark(#f7ece7, #12070a);
-        --canvas-alt: light-dark(#f0dfd8, #190b0f);
-        --card: light-dark(#fdf7f4, #210f14);
-        --card-inner: light-dark(#f7ece7, #2d161c);
-        --fill: light-dark(#ead4cb, #3c1e25);
-        --hairline: light-dark(#dcc0b6, #4a272f);
+    /* Aurora: indigo into teal, the same kind of blend */
+    :root[data-scheme="aurora"]:not([data-vision="redgreen"], [data-vision="blueyellow"]) {
+        --canvas: light-dark(#c8dcee, #1b1464);
+        --canvas-alt: light-dark(#bdd2ea, #19266a);
+        --card: light-dark(#f8f6ff, #120d48);
+        --card-inner: light-dark(#ebe8fb, #1c1660);
+        --fill: light-dark(#d5d8f4, #2a2480);
+        --hairline: light-dark(#a7b6dc, #41519c);
 
-        --ink: light-dark(#2a0c12, #ffefe9);
-        --ink-2: light-dark(#70474a, #d0a9a6);
+        --ink: light-dark(#1b1464, #f3e8ff);
+        --ink-2: light-dark(#3b3880, #dcdcf8);
 
-        --action: light-dark(#2a0c12, #ff806a);
-        --action-hover: light-dark(#a52e36, #ffa08d);
-        --on-action: light-dark(#ffffff, #23080c);
-        --accent: light-dark(#a52e36, #ff806a);
-        --accent-light: light-dark(#f0777a, #ffe0d6);
-        --link: light-dark(#98252f, #ff9682);
+        --action: light-dark(#1b1464, #7cf0d4);
+        --action-hover: light-dark(#0a5a66, #b4f8e6);
+        --on-action: light-dark(#ffffff, #120d48);
+        --accent: light-dark(#085763, #7cf0d4);
+        --accent-light: light-dark(#2fb5a8, #f3e8ff);
+        --link: light-dark(#085763, #93f4dc);
 
-        --glass: light-dark(rgb(253 247 244 / 0.76), rgb(33 15 20 / 0.72));
-        --glass-rim-2: light-dark(rgb(42 12 18 / 0.08), rgb(255 190 175 / 0.12));
-        --glow: light-dark(rgb(255 150 120 / 0.2), rgb(255 90 70 / 0.2));
+        --glass: light-dark(rgb(248 246 255 / 0.76), rgb(18 13 72 / 0.72));
+        --glass-rim-2: light-dark(rgb(27 20 100 / 0.08), rgb(160 240 225 / 0.16));
+        --glow: light-dark(rgb(255 255 255 / 0.5), rgb(124 240 212 / 0.2));
 
-        --focus: light-dark(#a52e36, #ff9682);
+        --focus: light-dark(#085763, #93f4dc);
+
+        --wash-from: light-dark(#d9ccff, #1b1464);
+        --wash-to: light-dark(#a8ebdd, #0a6570);
+    }
+
+    /* Electric: black and blue */
+    :root:is([data-scheme="electric"], [data-vision="redgreen"]):not([data-vision="blueyellow"]) {
+        --canvas: light-dark(#e8edf8, #03040c);
+        --canvas-alt: light-dark(#dbe3f4, #070a1a);
+        --card: light-dark(#f7f9fe, #0b1026);
+        --card-inner: light-dark(#e8edf8, #131a3a);
+        --fill: light-dark(#d1dbf0, #1c2552);
+        --hairline: light-dark(#bcc8e2, #243063);
+        --ink: light-dark(#070c26, #eef4ff);
+        --ink-2: light-dark(#48507a, #a3b1da);
+        --action: light-dark(#070c26, #2a4cff);
+        --action-hover: light-dark(#1a35e0, #4564ff);
+        --on-action: #ffffff;
+        --accent: light-dark(#1a35e0, #62a5ff);
+        --accent-light: light-dark(#6f8dff, #e2f1ff);
+        --link: light-dark(#1730cc, #7ab4ff);
+        --glass: light-dark(rgb(247 249 254 / 0.76), rgb(11 16 38 / 0.72));
+        --glass-rim-2: light-dark(rgb(7 12 38 / 0.08), rgb(150 180 255 / 0.14));
+        --glow: light-dark(rgb(80 120 255 / 0.16), rgb(24 56 255 / 0.42));
+        --focus: light-dark(#1a35e0, #8cbcff);
+    }
+
+    /* The blend. It stays still while the page scrolls: a fixed layer, because
+       background-attachment: fixed repaints on every scroll. The games
+       (.globalnav--dark) keep their own background. */
+    :root:not([data-contrast="more"]):is([data-scheme="ember"], [data-scheme="aurora"], [data-vision="blueyellow"]):not([data-vision="redgreen"]) body:not(:has(.globalnav--dark))::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(135deg, var(--wash-from), var(--wash-to));
+        pointer-events: none;
     }
 
     /* Stronger contrast, chosen in the accessibility panel. (main.js also
@@ -1890,21 +1932,25 @@ main {
     }
 }
 
-/* Two colors of each scheme: Daylight on the left, Night on the right */
+/* The two main colors of each scheme */
 .swatch {
     flex: none;
     width: 20px;
     height: 20px;
-    background: linear-gradient(90deg, #1a35e0 50%, #62a5ff 50%);
+    background: linear-gradient(90deg, #0b1020 50%, #d4af37 50%);
     border: 2px solid var(--ink);
     border-radius: 50%;
 
-    &.swatch--lime {
-        background: linear-gradient(90deg, #b83208 50%, #c8ff3e 50%);
+    &.swatch--ember {
+        background: linear-gradient(90deg, #3a0a1e, #9a300a);
     }
 
-    &.swatch--coral {
-        background: linear-gradient(90deg, #a52e36 50%, #ff806a 50%);
+    &.swatch--aurora {
+        background: linear-gradient(90deg, #1b1464, #0a6570);
+    }
+
+    &.swatch--electric {
+        background: linear-gradient(90deg, #03040c 50%, #1a35e0 50%);
     }
 }
 

@@ -55,7 +55,12 @@ def sheet(frames, across):
 
 
 boxes = [moving_part(folder) for folder in folders]
-box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+# Measured once over the first set of colors and kept, so a new color scheme can be
+# packed on its own and still line up with the others (js/cards.js has one GOAL for all)
+box = (107, 26, 616, 419)
+for name, part in zip(folders, boxes):
+    if part[0] < box[0] - 8 or part[1] < box[1] - 8 or part[2] > box[2] + 8 or part[3] > box[3] + 8:
+        print("The net moves outside the box in", name.name, part)
 
 for folder in folders:
     name = folder.name

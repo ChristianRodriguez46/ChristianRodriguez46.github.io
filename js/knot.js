@@ -75,13 +75,14 @@ function buildKnot() {
 // and the brightest part of that edge. Daylight: the horizon reflected in the
 // chrome, and the dark line above it.
 const COLORS = {
-    lime: { body: '#0f1216', side: '#3a434d', edge: '#c8ff3e', hot: '#c8ff3e', horizon: '#f08a5d', line: '#4a4d46' },
-    electric: { body: '#05071a', side: '#1b2a78', edge: '#2046ff', hot: '#cfe9ff', horizon: '#4f74ff', line: '#1d2550' },
-    coral: { body: '#16090c', side: '#572a30', edge: '#ff5a48', hot: '#ffd9c4', horizon: '#e8575c', line: '#53282c' }
+    gold: { body: '#0a0e1c', side: '#2c3558', edge: '#d4af37', hot: '#fff0bd', horizon: '#d9a441', line: '#3a3a4a' },
+    ember: { body: '#1d0510', side: '#6a1a22', edge: '#ff7a2a', hot: '#ffe3a3', horizon: '#e8672c', line: '#5a1a24' },
+    aurora: { body: '#0c0a35', side: '#2b3a9a', edge: '#3fe0c5', hot: '#e9dcff', horizon: '#4fc3c0', line: '#2c2a78' },
+    electric: { body: '#05071a', side: '#1b2a78', edge: '#2046ff', hot: '#cfe9ff', horizon: '#4f74ff', line: '#1d2550' }
 };
-const PARTS = Object.keys(COLORS.lime);
+const PARTS = Object.keys(COLORS.gold);
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-const palette = (scheme) => PARTS.flatMap((part) => rgb((COLORS[scheme] || COLORS.electric)[part]));
+const palette = (scheme) => PARTS.flatMap((part) => rgb((COLORS[scheme] || COLORS.gold)[part]));
 
 const VERTEX = `
 attribute vec3 position;

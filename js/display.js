@@ -19,12 +19,12 @@ const root = document.documentElement;
 // [setting, title, [[value, label], ...], note]. The empty value is the default.
 // Switches: [setting, value when on, label, value when off].
 const GROUPS = [
-    ['scheme', 'Colors', [['', 'Electric'], ['lime', 'Lime'], ['coral', 'Coral']]],
+    ['scheme', 'Colors', [['', 'Midnight and Gold'], ['ember', 'Ember'], ['aurora', 'Aurora'], ['electric', 'Electric']]],
     ['look', 'Light or dark', [['', 'Device'], ['day', 'Light'], ['night', 'Dark']]],
     ['text', 'Text size', [['', '100%'], ['115', '115%'], ['130', '130%'], ['150', '150%']]],
     ['motion', 'Motion', [['full', 'Full'], ['calm', 'Reduced'], ['off', 'None']]],
     ['vision', 'Color vision', [['', 'Standard'], ['redgreen', 'Red-green'], ['blueyellow', 'Blue-yellow'], ['gray', 'No color']],
-        'Red-green uses the Electric colors and Blue-yellow uses Coral, because those stay easy to tell apart.']
+        'Red-green uses the Electric colors and Blue-yellow uses Ember, because those stay easy to tell apart.']
 ];
 const SWITCHES = [
     ['contrast', 'more', 'Stronger contrast', 'normal'],
@@ -43,7 +43,7 @@ function group([name, title, options, note]) {
     const choices = options.map(([value, label]) => `
         <label class="choice">
             <input type="radio" name="display-${name}" value="${value}">
-            <span>${name === 'scheme' ? `<i class="swatch swatch--${value || 'electric'}" aria-hidden="true"></i>` : ''}${label}</span>
+            <span>${name === 'scheme' ? `<i class="swatch swatch--${value || 'gold'}" aria-hidden="true"></i>` : ''}${label}</span>
         </label>`).join('');
     return `<fieldset class="display__group" data-setting="${name}"${note ? ` aria-describedby="display-${name}-note"` : ''}>
         <legend>${title}</legend>
@@ -98,7 +98,7 @@ function sync() {
     for (const input of panel.querySelectorAll('input[type="radio"]')) {
         const name = input.closest('fieldset').dataset.setting;
         // Two of the color vision choices bring their own scheme
-        const current = name === 'scheme' ? display.scheme().replace('electric', '') : root.dataset[name] || '';
+        const current = name === 'scheme' ? display.scheme().replace('gold', '') : root.dataset[name] || '';
         input.checked = input.value === current;
     }
     for (const input of panel.querySelectorAll('input[type="checkbox"]')) {

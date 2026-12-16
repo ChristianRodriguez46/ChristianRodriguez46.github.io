@@ -11,7 +11,8 @@ Run from the repo root (Blender 4.2 or later), then pack the frames:
     blender --background --factory-startup --python blender/breakaway_net.py -- out_folder [variant ...]
     python blender/pack_frames.py out_folder
 
-Variants: lime-day lime-night electric-day electric-night coral-day coral-night
+Variants: gold-day gold-night ember-day ember-night aurora-day aurora-night
+          electric-day electric-night
 Add "preview" for a quick, rough version.
 """
 import json
@@ -31,14 +32,6 @@ NET_WIDTH = 800                   # the moving net frames are smaller
 CELL = 320                        # square around the puck, in full-picture pixels
 
 LOOKS = {
-    "lime-day": dict(edge=0.35, world=(0.80, 0.82, 0.77), world_strength=0.9, ice=(0.80, 0.83, 0.81), ice_rough=0.16,
-                     boards=(0.84, 0.86, 0.81), strip=(0.50, 0.03, 0.002), strip_glow=0.0,
-                     frame=(0.43, 0.020, 0.001), net=(0.95, 0.95, 0.93), key=260, rim=(1.0, 0.80, 0.66),
-                     rim_power=45, exposure=0.55),
-    "lime-night": dict(edge=0.9, world=(0.004, 0.005, 0.007), world_strength=1.0, ice=(0.020, 0.025, 0.031), ice_rough=0.13,
-                       boards=(0.010, 0.012, 0.015), strip=(0.56, 1.0, 0.045), strip_glow=1.6,
-                       frame=(0.42, 0.86, 0.03), net=(0.80, 0.84, 0.88), key=70, rim=(0.72, 1.0, 0.30),
-                       rim_power=16, exposure=0.35),
     "electric-day": dict(edge=0.35, world=(0.74, 0.80, 0.93), world_strength=0.9, ice=(0.77, 0.82, 0.90), ice_rough=0.16,
                          boards=(0.80, 0.85, 0.95), strip=(0.006, 0.022, 0.52), strip_glow=0.0,
                          frame=(0.006, 0.022, 0.52), net=(0.94, 0.96, 1.0), key=260, rim=(0.70, 0.82, 1.0),
@@ -47,14 +40,30 @@ LOOKS = {
                            boards=(0.003, 0.005, 0.020), strip=(0.10, 0.27, 1.0), strip_glow=6.0,
                            frame=(0.025, 0.075, 1.0), net=(0.72, 0.84, 1.0), key=75, rim=(0.28, 0.48, 1.0),
                            rim_power=40, exposure=0.35),
-    "coral-day": dict(edge=0.35, world=(0.90, 0.80, 0.74), world_strength=0.9, ice=(0.86, 0.79, 0.75), ice_rough=0.16,
-                      boards=(0.91, 0.81, 0.75), strip=(0.34, 0.016, 0.026), strip_glow=0.0,
-                      frame=(0.34, 0.016, 0.026), net=(1.0, 0.95, 0.92), key=260, rim=(1.0, 0.78, 0.68),
+    "gold-day": dict(edge=0.35, world=(0.92, 0.84, 0.70), world_strength=0.9, ice=(0.88, 0.83, 0.73), ice_rough=0.16,
+                     boards=(0.93, 0.86, 0.73), strip=(0.004, 0.006, 0.016), strip_glow=0.0,
+                     frame=(0.36, 0.13, 0.015), net=(1.0, 0.97, 0.91), key=260, rim=(1.0, 0.84, 0.60),
+                     rim_power=45, exposure=0.5),
+    "gold-night": dict(edge=0.9, world=(0.003, 0.004, 0.011), world_strength=1.0, ice=(0.010, 0.014, 0.036), ice_rough=0.13,
+                       boards=(0.004, 0.006, 0.017), strip=(0.80, 0.47, 0.05), strip_glow=2.2,
+                       frame=(0.68, 0.42, 0.035), net=(0.95, 0.90, 0.80), key=75, rim=(1.0, 0.76, 0.34),
+                       rim_power=22, exposure=0.35),
+    "ember-day": dict(edge=0.35, world=(0.95, 0.78, 0.55), world_strength=0.9, ice=(0.90, 0.78, 0.66), ice_rough=0.16,
+                      boards=(0.95, 0.80, 0.62), strip=(0.042, 0.003, 0.013), strip_glow=0.0,
+                      frame=(0.39, 0.032, 0.003), net=(1.0, 0.95, 0.88), key=260, rim=(1.0, 0.70, 0.45),
                       rim_power=45, exposure=0.5),
-    "coral-night": dict(edge=0.9, world=(0.008, 0.003, 0.004), world_strength=1.0, ice=(0.034, 0.014, 0.018), ice_rough=0.13,
-                        boards=(0.016, 0.006, 0.008), strip=(1.0, 0.20, 0.10), strip_glow=2.2,
-                        frame=(0.90, 0.13, 0.07), net=(0.96, 0.86, 0.81), key=75, rim=(1.0, 0.45, 0.30),
+    "ember-night": dict(edge=0.9, world=(0.010, 0.002, 0.004), world_strength=1.0, ice=(0.045, 0.010, 0.014), ice_rough=0.13,
+                        boards=(0.020, 0.004, 0.006), strip=(1.0, 0.32, 0.047), strip_glow=2.4,
+                        frame=(1.0, 0.24, 0.03), net=(1.0, 0.88, 0.74), key=75, rim=(1.0, 0.50, 0.20),
                         rim_power=22, exposure=0.35),
+    "aurora-day": dict(edge=0.35, world=(0.80, 0.80, 0.95), world_strength=0.9, ice=(0.76, 0.86, 0.90), ice_rough=0.16,
+                       boards=(0.82, 0.84, 0.97), strip=(0.011, 0.007, 0.127), strip_glow=0.0,
+                       frame=(0.003, 0.155, 0.188), net=(0.96, 0.97, 1.0), key=260, rim=(0.70, 0.80, 1.0),
+                       rim_power=45, exposure=0.5),
+    "aurora-night": dict(edge=0.9, world=(0.004, 0.005, 0.018), world_strength=1.0, ice=(0.010, 0.022, 0.050), ice_rough=0.13,
+                         boards=(0.005, 0.010, 0.030), strip=(0.115, 0.87, 0.63), strip_glow=2.4,
+                         frame=(0.07, 0.78, 0.56), net=(0.90, 0.86, 1.0), key=75, rim=(0.55, 0.45, 1.0),
+                         rim_power=30, exposure=0.35),
 }
 
 # The shot, 36 frames at 30 a second

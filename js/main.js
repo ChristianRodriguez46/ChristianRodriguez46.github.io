@@ -51,6 +51,8 @@
     // Pages whose <head> I write by hand also put them back there, before the
     // first paint; on the generated lab pages it happens here.
     var SETTINGS = ['scheme', 'look', 'text', 'vision', 'contrast', 'links', 'spacing', 'motion'];
+    // The default is "gold" (Midnight and Gold)
+    var SCHEMES = ['ember', 'aurora', 'electric'];
     var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     var systemContrast = window.matchMedia('(prefers-contrast: more)');
     var systemStill = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,7 +69,8 @@
     function apply(choices) {
         SETTINGS.forEach(function (name) {
             // Letters and digits only, so nothing odd in storage reaches the page
-            if (/^[a-z0-9]+$/.test(choices[name] || '')) {
+            // and no color scheme that the site no longer has
+            if (/^[a-z0-9]+$/.test(choices[name] || '') && (name !== 'scheme' || SCHEMES.includes(choices[name]))) {
                 root.dataset[name] = choices[name];
             } else {
                 delete root.dataset[name];
@@ -80,19 +83,11 @@
         if (!choices.motion) {
             root.dataset.motion = systemStill.matches ? 'off' : 'full';
         }
-        // Pictures that come in every color scheme: .../electric-day.webp and so on
+        // Pictures that come in every color scheme: .../gold-day.webp and so on
         document.querySelectorAll('[data-scheme-picture]').forEach(function (image) {
             var file = image.getAttribute('src').replace(/[a-z]+(?=-(day|night)\.webp$)/, window.siteDisplay.scheme());
             if (file !== image.getAttribute('src')) {
                 image.setAttribute('src', file);
-            }
-        });
-        // The icon in the browser tab: logo.svg is Electric, the default
-        document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach(function (icon) {
-            var scheme = window.siteDisplay.scheme();
-            var file = icon.getAttribute('href').replace(/images\/logo(-[a-z]+)?\.svg$/, 'images/logo' + (scheme === 'electric' ? '' : '-' + scheme) + '.svg');
-            if (file !== icon.getAttribute('href')) {
-                icon.setAttribute('href', file);
             }
         });
         var canvas = getComputedStyle(document.body).backgroundColor;
@@ -129,7 +124,7 @@
             return root.dataset.look ? root.dataset.look === 'night' : systemDark.matches;
         },
         scheme: function () {
-            return { redgreen: 'electric', blueyellow: 'coral' }[root.dataset.vision] || root.dataset.scheme || 'electric';
+            return { redgreen: 'electric', blueyellow: 'ember' }[root.dataset.vision] || root.dataset.scheme || 'gold';
         },
         set: change,   // set({ text: '130' }); an empty value goes back to the default
         reset: function () {

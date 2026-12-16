@@ -2,6 +2,13 @@
 
 Changes to the portfolio site, newest first.
 
+## 2026-12-16
+
+### Design
+
+- Replaced the Lime and Coral color schemes. Midnight and Gold is the new default; Ember and Aurora are blends across the whole page, and Electric stays as an option. The choice is in the accessibility panel. A visitor who had picked Lime or Coral gets the default.
+- Added Breakaway pictures and knot colors for the new schemes. The Blue-yellow color vision setting uses Ember.
+
 ## 2026-12-15
 
 ### Design
