@@ -34,9 +34,9 @@
 /* Three typefaces, all served from this site (vendor/, SIL Open Font
    License 1.1), so no page asks another server for a font:
      Instrument Sans   body text
-     Sora              headings
-     Unbounded         big titles in the Night look only
-   Each file holds every weight for Latin text. */
+     Playfair Display  headings and the name, in its italic
+     Philosopher       the backup for headings
+   The browser downloads Philosopher only if Playfair Display fails to load. */
 @font-face {
     font-family: "Instrument Sans";
     font-weight: 400 700;
@@ -44,18 +44,19 @@
     src: url("../vendor/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2");
 }
 
+/* The italic under its own name, so no heading needs font-style */
 @font-face {
-    font-family: "Sora";
-    font-weight: 100 800;
+    font-family: "Playfair Display Italic";
+    font-weight: 400 800;
     font-display: swap;
-    src: url("../vendor/sora/sora-latin-wght-normal.woff2") format("woff2");
+    src: url("../vendor/playfair-display/playfair-display-latin-wght-italic.woff2") format("woff2");
 }
 
 @font-face {
-    font-family: "Unbounded";
-    font-weight: 200 900;
+    font-family: "Philosopher";
+    font-weight: 700;
     font-display: swap;
-    src: url("../vendor/unbounded/unbounded-latin-wght-normal.woff2") format("woff2");
+    src: url("../vendor/philosopher/philosopher-latin-700-normal.woff2") format("woff2");
 }
 
 /* The site has two looks: Daylight (light) and Night (dark). Each color is
@@ -73,11 +74,7 @@
     color-scheme: light dark;
 
     --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --font-display: "Sora", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    /* Home page and page titles. Unbounded is much wider than Sora, so Night
-       also scales those titles down. */
-    --font-title: var(--font-display);
-    --title-scale: 1;
+    --font-display: "Playfair Display Italic", "Philosopher", Georgia, serif;
     --title-weight: 600;
     /* Commands and code */
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -271,20 +268,6 @@
         --glow: transparent;
     }
 
-    /* The wide title font belongs to Night only */
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-look="day"]) {
-            --font-title: "Unbounded", var(--font-display);
-            --title-scale: 0.82;
-            --title-weight: 700;
-        }
-    }
-
-    :root[data-look="night"] {
-        --font-title: "Unbounded", var(--font-display);
-        --title-scale: 0.82;
-        --title-weight: 700;
-    }
 }
 
 
@@ -313,6 +296,12 @@
     & .look-night {
         display: block;
     }
+}
+
+
+/* The games keep upright letters: their scores are read at a glance */
+body:has(.globalnav--dark) > :not(.globalnav) {
+    --font-display: var(--font-text);
 }
 
 
@@ -376,7 +365,7 @@ a {
 h1,
 h2,
 h3 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
 }
 
 main:focus {
@@ -635,9 +624,9 @@ main:focus {
 
     & .globalnav__name {
         font-family: var(--font-display);
-        font-size: min(1.0625rem, 19px);
+        font-size: min(1.1875rem, 21px);
         font-weight: 600;
-        letter-spacing: -0.02em;
+        letter-spacing: 0;
         white-space: nowrap;
     }
 
@@ -825,7 +814,7 @@ main:focus {
                 font-family: var(--font-display);
                 font-size: 1.75rem;
                 font-weight: 600;
-                letter-spacing: -0.025em;
+                letter-spacing: -0.01em;
                 border-radius: 0;
 
                 &:hover,
@@ -896,11 +885,11 @@ main:focus {
 
     & .intro__title {
         margin-top: 14px;
-        font-family: var(--font-title);
-        font-size: calc(clamp(50px, 7.4vw, 96px) * var(--title-scale));
+        font-family: var(--font-display);
+        font-size: clamp(50px, 7.4vw, 96px);
         font-weight: var(--title-weight);
         line-height: 1.02;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.01em;
 
         /* Last name in the accent color, with one pass of light */
         & span {
@@ -1003,11 +992,11 @@ main:focus {
 }
 
 .section__title {
-    font-family: var(--font-title);
-    font-size: calc(clamp(38px, 5vw, 64px) * var(--title-scale));
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 64px);
     font-weight: var(--title-weight);
     line-height: 1.05;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.01em;
 }
 
 /* Main project: picture on one side, text on the other */
@@ -1218,7 +1207,7 @@ main:focus {
         font-size: clamp(27px, 5.4vw, 64px);
         font-weight: 600;
         line-height: 1.15;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.01em;
         color: var(--ink);
 
         /* The underline draws itself in */
@@ -1248,11 +1237,11 @@ main:focus {
 
     & .pagehead__title,
     & .hero__title {
-        font-family: var(--font-title);
-        font-size: calc(clamp(44px, 7.4vw, 96px) * var(--title-scale));
+        font-family: var(--font-display);
+        font-size: clamp(44px, 7.4vw, 96px);
         font-weight: var(--title-weight);
         line-height: 1.04;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.01em;
     }
 
     & .pagehead__lede,
@@ -1272,7 +1261,7 @@ main:focus {
     padding-bottom: 0;
 
     & .hero__title {
-        font-size: calc(clamp(38px, 6vw, 64px) * var(--title-scale));
+        font-size: clamp(38px, 6vw, 64px);
     }
 
     & .hero__actions {
