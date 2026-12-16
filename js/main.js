@@ -90,6 +90,13 @@
                 image.setAttribute('src', file);
             }
         });
+        // The icon in the browser tab. The generated lab pages still name logo.svg.
+        document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach(function (icon) {
+            var file = icon.getAttribute('href').replace(/images\/(logo|cr-[a-z]+)\.svg$/, 'images/cr-' + window.siteDisplay.scheme() + '.svg');
+            if (file !== icon.getAttribute('href')) {
+                icon.setAttribute('href', file);
+            }
+        });
         var canvas = getComputedStyle(document.body).backgroundColor;
         document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
             meta.content = canvas;

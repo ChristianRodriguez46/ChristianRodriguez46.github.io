@@ -617,9 +617,32 @@ main:focus {
         }
     }
 
-    /* The knot is the browser tab icon; the bar shows the name alone */
+    /* The CR logo, in the color of the name. The generated lab pages have an
+       <img> here with the old file, which this moves out of sight and paints
+       over. Browsers from before CSS masks show the name alone. */
     & .globalnav__logo {
         display: none;
+
+        @supports (mask: url("#a") center / contain no-repeat) {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: auto;
+            aspect-ratio: 1.259;
+            margin-right: 10px;
+            object-position: 100vw 0;
+            background: currentColor;
+            mask: url("../images/cr-mark.svg") center / contain no-repeat;
+            forced-color-adjust: none;
+        }
+    }
+
+    /* Where the bar is tight the logo stands for the name. The link keeps its
+       label, "Christian Rodriguez, home". */
+    @media (min-width: 834px) and (max-width: 899px) {
+        & .globalnav__name {
+            display: none;
+        }
     }
 
     & .globalnav__name {
@@ -1696,8 +1719,16 @@ main {
 }
 
 @media (max-width: 359px) {
-    :root[data-text] .globalnav .globalnav__name {
+    .globalnav .globalnav__name {
         font-size: 15px;
+    }
+}
+
+:root[data-text] .globalnav .globalnav__name {
+    font-size: 17px;
+
+    @media (max-width: 374px), (min-width: 834px) and (max-width: 1199px) {
+        display: none;
     }
 }
 

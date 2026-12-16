@@ -9,6 +9,7 @@ Changes to the portfolio site, newest first.
 - Replaced the Lime and Coral color schemes. Midnight and Gold is the new default; Ember and Aurora are blends across the whole page, and Electric stays as an option. The choice is in the accessibility panel. A visitor who had picked Lime or Coral gets the default.
 - Added Breakaway pictures and knot colors for the new schemes. The Blue-yellow color vision setting uses Ember.
 - Replaced Sora and Unbounded with Playfair Display Italic for headings and the name. Philosopher is the backup and downloads only if Playfair Display fails. Paragraphs, menu and buttons stay in Instrument Sans.
+- Added a handwritten CR logo to the navigation bar and the browser tab, in place of the knot icon. It has new file names because browsers keep old tab icons; `logo.svg`, `logo.png` and `apple-touch-icon.png` hold the same logo for pages that still use those names.
 
 ## 2026-12-15
 
