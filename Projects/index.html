@@ -10,7 +10,7 @@
      1. Head          title, icons, stylesheet
      2. Navigation    same on every page; "Projects" is the current page
      3. Page heading  heading and one line
-     4. Projects      the CAPK directory, Breakaway and Hangman
+     4. Projects      Depth UI, Breakaway, the CAPK directory and Hangman
      5. Footer
      6. Script        js/main.js runs the menu and the look switch
 
@@ -77,11 +77,26 @@
         <!-- ========= PAGE HEADING ========= -->
         <section class="pagehead" role="region" aria-labelledby="projects-title">
             <h1 class="pagehead__title" id="projects-title" data-animate>Projects</h1>
-            <p class="pagehead__lede" data-animate>My senior project, and games I've built outside of class.</p>
+            <p class="pagehead__lede" data-animate>My senior project, and a UI library and games I've built outside of class.</p>
         </section>
 
         <!-- ========= PROJECTS ========= -->
         <section class="projects" role="region" aria-label="Projects">
+
+            <section class="showcase showcase--flip" aria-labelledby="tile-depth">
+                <div class="showcase__art showcase__art--photo showcase__art--page" aria-hidden="true">
+                    <img src="../images/depth-ui/rendered.webp" alt="" width="1200" height="900">
+                </div>
+                <div class="showcase__text">
+                    <h2 class="showcase__title" id="tile-depth">Depth UI</h2>
+                    <p>A CSS and JavaScript library for websites. The same HTML comes in a flat version and one with glass
+                        and 3D objects.</p>
+                    <div class="actions">
+                        <a class="button" href="./depth-ui/">See the project</a>
+                        <a class="link-arrow" href="https://christianrodriguez46.github.io/depth-ui/examples/coffee-shop/">Try the demo</a>
+                    </div>
+                </div>
+            </section>
 
             <article class="showcase" aria-labelledby="tile-breakaway">
                 <div class="showcase__art showcase__art--photo" aria-hidden="true">

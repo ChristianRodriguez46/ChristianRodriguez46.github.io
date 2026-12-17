@@ -2,6 +2,11 @@
 
 Changes to the portfolio site, newest first.
 
+## 2026-12-17
+
+- Added a page for Depth UI, my CSS and JavaScript library (`Projects/depth-ui/`), and its panel at the top of the Projects page. The demo and docs stay on the library's own GitHub Pages, so there is no submodule to update.
+- Added the date of a project's latest commit, read from GitHub when the page opens (`js/last-commit.js`). If GitHub doesn't answer, a link to the commits shows in its place.
+
 ## 2026-12-16
 
 ### Design

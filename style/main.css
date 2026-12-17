@@ -1401,6 +1401,24 @@ main:focus {
         margin-top: 12px;
     }
 
+    & .project__steps {
+        display: grid;
+        gap: 10px;
+        padding-left: 1.4rem;
+        color: var(--ink-2);
+    }
+
+    & pre {
+        margin: 16px 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        line-height: 1.7;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-card);
+    }
+
     & figure {
         margin: 0;
     }

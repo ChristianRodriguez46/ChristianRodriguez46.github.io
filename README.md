@@ -122,6 +122,7 @@ What the repository contains:
     │   ├── Breakaway   (git submodule: ChristianRodriguez46/Breakaway)
     │   ├── Hangman
     │   ├── capk-directory   (case study of my senior project)
+    │   ├── depth-ui         (about my UI library; its demo is in its own repo)
     │   └── index.html
     ├── README.md
     ├── blender
@@ -131,6 +132,7 @@ What the repository contains:
     │   ├── apple-touch-icon.png
     │   ├── breakaway          (still and frames for each color scheme)
     │   ├── capk-directory     (senior project screenshots, sample data only)
+    │   ├── depth-ui           (screenshots of the Depth UI demo)
     │   ├── cr-*.svg           (the CR logo for the browser tab, one per color scheme)
     │   ├── cr-mark.svg        (the logo in the navigation bar)
     │   ├── cr-gold.png, cr-touch-icon.png

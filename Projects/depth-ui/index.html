@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- =============================================================
+   Projects/depth-ui/index.html
+   About Depth UI, my CSS and JavaScript library.
+
+   The library is in its own repo, and its demo and docs are on that repo's
+   GitHub Pages, so this page links there and holds no copy of either.
+   js/last-commit.js reads the date of the latest commit from GitHub.
+   The pictures are screenshots of the demo. Its coffee shop is made up.
+
+   Sections in this file
+     1. Head, navigation and footer   same as Projects/index.html
+     2. Page heading
+     3. Facts, the two versions, what is in it, how to use it, what comes next
+        Styles: "Project pages" in section 5 of style/main.css
+   ============================================================= -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depth UI | Christian Rodriguez</title>
+    <meta name="description" content="Depth UI, a CSS and JavaScript library for websites. Every page comes in a flat version and one with glass, depth and 3D objects.">
+    <meta name="theme-color" content="#fff5e1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <!-- Applies the colors, text size and other choices the visitor made earlier (see js/main.js) before anything is drawn -->
+    <script>try { Object.assign(document.documentElement.dataset, JSON.parse(localStorage.getItem('display'))); } catch (e) {}</script>
+
+    <link rel="icon" type="image/svg+xml" href="../../images/cr-gold.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="../../images/cr-gold.png">
+    <link rel="apple-touch-icon" href="../../images/cr-touch-icon.png">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="../../style/main.css">
+</head>
+
+<body>
+    <!-- Lets keyboard users jump past the navigation -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ========= NAVIGATION (same on every page; see section 4 of style/main.css) ========= -->
+    <header class="globalnav" role="banner">
+        <nav class="globalnav__inner" role="navigation" aria-label="Primary">
+            <a class="globalnav__brand" href="../../index.html" aria-label="Christian Rodriguez, home">
+                <span class="globalnav__logo" aria-hidden="true"></span>
+                <span class="globalnav__name" aria-hidden="true">Christian Rodriguez</span>
+            </a>
+
+            <!-- Menu button: only visible on small screens (main.js) -->
+            <button type="button" class="globalnav__toggle" id="nav-toggle" aria-expanded="false"
+                aria-controls="nav-menu" aria-label="Open menu">
+                <span class="globalnav__toggle-bar" aria-hidden="true"></span>
+                <span class="globalnav__toggle-bar" aria-hidden="true"></span>
+            </button>
+
+            <div class="globalnav__menu" id="nav-menu">
+                <ul class="globalnav__links" role="list">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../Projects/" aria-current="page">Projects</a></li>
+                    <li><a href="../../Coursework/">Coursework</a></li>
+                    <li><a href="../../index.html#contact">Contact</a></li>
+                </ul>
+                <!-- CV: opens the PDF in a new tab, where its links are clickable -->
+                <a class="globalnav__cv" href="../../resume/Christian_Rodriguez_Resume.pdf" target="_blank" rel="noopener"
+                    aria-label="CV, PDF, opens in a new tab">CV (PDF)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" role="main" tabindex="-1">
+
+        <!-- ========= PAGE HEADING ========= -->
+        <section class="pagehead" role="region" aria-labelledby="depth-title">
+            <h1 class="pagehead__title" id="depth-title" data-animate>Depth UI</h1>
+            <p class="pagehead__lede" data-animate>A CSS and JavaScript library for building websites. You write the HTML
+                once, and it comes in two versions: Basic is flat and light, Rendered adds glass, depth and 3D objects.</p>
+            <p class="actions" data-animate>
+                <a class="button" href="https://christianrodriguez46.github.io/depth-ui/examples/coffee-shop/">Try the demo</a>
+                <a class="link-arrow" href="https://christianrodriguez46.github.io/depth-ui/docs/">Read the docs</a>
+                <a class="link-arrow" href="https://github.com/ChristianRodriguez46/depth-ui">View code</a>
+            </p>
+        </section>
+
+        <div class="project">
+            <dl class="project__facts">
+                <div><dt>Built with</dt><dd>CSS, JavaScript, Blender</dd></div>
+                <div><dt>License</dt><dd>MIT, free to use</dd></div>
+                <div><dt>First commit</dt><dd><a href="https://github.com/ChristianRodriguez46/depth-ui/commit/aa40dc3"><time datetime="2026-12-17">December 17, 2026</time></a></dd></div>
+                <div><dt>Latest commit</dt><dd><a data-last-commit="ChristianRodriguez46/depth-ui" href="https://github.com/ChristianRodriguez46/depth-ui/commits/main">See on GitHub</a></dd></div>
+            </dl>
+
+            <section class="project__part project__part--wide" aria-labelledby="depth-versions">
+                <h2 id="depth-versions">One page, two versions</h2>
+                <p>This is the same sample coffee shop with the same HTML. One word in the page switches the version, and
+                    a browser that can't show the effects gets Basic by itself.</p>
+                <div class="project__screens">
+                    <figure>
+                        <img src="../../images/depth-ui/rendered.webp" width="1200" height="900" alt="Sample coffee shop with a warm gradient, a glass menu bar and a 3D cup of coffee with steam">
+                        <figcaption>Rendered. The cup turns a little and leans toward the pointer.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../../images/depth-ui/basic.webp" width="1200" height="900" loading="lazy" alt="The same coffee shop in flat colors, with a still picture of the cup on a plain round shape">
+                        <figcaption>Basic. Flat color, a still picture and less to download.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../../images/depth-ui/rendered-dark.webp" width="1200" height="900" loading="lazy" alt="The coffee shop in dark colors, with an orange cup on a deep red saucer">
+                        <figcaption>Dark. Each of the three color themes has a light and a dark look.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../../images/depth-ui/docs.webp" width="1200" height="900" loading="lazy" alt="Documentation page with three 3D objects: a cup of coffee, a latte and a drinks can">
+                        <figcaption>The docs show every part live, with the code to copy.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="project__part" aria-labelledby="depth-in">
+                <h2 id="depth-in">What is in it</h2>
+                <ul class="project__list">
+                    <li><strong>Parts for a whole site.</strong> Navigation, hero, buttons, cards, lists, tables, a gallery and
+                        forms with their messages.</li>
+                    <li><strong>Loading states.</strong> Gray shapes hold the place while content loads, so the page doesn't
+                        jump when it arrives.</li>
+                    <li><strong>3D objects.</strong> Cups, a can and backdrops rendered in Blender, in the colors of every theme.</li>
+                    <li><strong>Accessibility.</strong> Everything works with a keyboard, and visitors can change text size,
+                        contrast and motion in a small panel.</li>
+                </ul>
+            </section>
+
+            <section class="project__part" aria-labelledby="depth-use">
+                <h2 id="depth-use">Use it in your project</h2>
+                <div>
+                    <ol class="project__steps">
+                        <li><a href="https://github.com/ChristianRodriguez46/depth-ui/releases/latest">Download the latest release</a> and unzip it into your site as <code>depth-ui</code>.</li>
+                        <li>Pick the version, then add the two style files and the script:</li>
+                    </ol>
+<pre tabindex="0" aria-label="HTML to add to a page"><code>&lt;html lang="en" data-dp-theme="fig" data-dp-version="rendered"&gt;
+
+&lt;link rel="stylesheet" href="depth-ui/depth-ui.css"&gt;
+&lt;link rel="stylesheet" href="depth-ui/depth-ui-rendered.css"&gt;
+&lt;script type="module" src="depth-ui/js/auto.js"&gt;&lt;/script&gt;</code></pre>
+                    <ol class="project__steps" start="3">
+                        <li>Copy the parts you need from the <a href="https://christianrodriguez46.github.io/depth-ui/docs/">docs</a>. There is nothing to install or build.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="project__part" aria-labelledby="depth-more">
+                <h2 id="depth-more">What comes next</h2>
+                <div>
+                    <p>More 3D objects for different kinds of businesses, custom colors, and versions for React, Svelte,
+                        Next.js and Astro.</p>
+                    <p><a class="link-arrow" href="../">All projects</a></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ========= FOOTER ========= -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+            <p>&copy; 2026 Christian Rodriguez.</p>
+            <nav aria-label="Footer">
+                <ul class="footer__links" role="list">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../Projects/" aria-current="page">Projects</a></li>
+                    <li><a href="../../Coursework/">Coursework</a></li>
+                    <li><a href="../../resume/Christian_Rodriguez_Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+                    <li><a href="https://github.com/ChristianRodriguez46">GitHub</a></li>
+                    <li><a href="mailto:crodriguez4643@gmail.com">Email</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- main.js runs the mobile menu (it works without anime.js) -->
+    <script src="../../js/main.js" defer></script>
+    <!-- Fills in the date of the latest commit from GitHub -->
+    <script src="../../js/last-commit.js" defer></script>
+</body>
+
+</html>
