@@ -131,14 +131,15 @@
                 <h2 id="depth-use">Use it in your project</h2>
                 <div>
                     <ol class="project__steps">
-                        <li>Pick the version and colors on the <code>html</code> tag, then add the two style files and the script.
-                            They come from a CDN, so there is nothing to download:</li>
+                        <li>Pick the version and colors on the <code>html</code> tag, then add the small head script, the two style files and the main script.
+                            They come from a CDN, so there is nothing to download, and <code>@0.3</code> picks up fixes on its own:</li>
                     </ol>
 <pre tabindex="0" aria-label="HTML to add to a page"><code>&lt;html lang="en" data-dp-theme="fig" data-dp-version="rendered"&gt;
 
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.1/dist/depth-ui.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.1/dist/depth-ui-rendered.css"&gt;
-&lt;script type="module" src="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.1/dist/js/auto.js"&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.3/dist/js/head.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.3/dist/depth-ui.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.3/dist/depth-ui-rendered.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/gh/ChristianRodriguez46/depth-ui@0.3/dist/js/auto.js"&gt;&lt;/script&gt;</code></pre>
                     <ol class="project__steps" start="2">
                         <li>Copy the parts you need from the <a href="https://christianrodriguez46.github.io/depth-ui/docs/">docs</a>.</li>
                     </ol>
