@@ -7,6 +7,7 @@ Changes to the portfolio site, newest first.
 - Replaced the CV with the new one-page version. The file name is the same, so every CV link opens it.
 - Revised the home page to match it: the kind of work I'm looking for and the tools in About.
 - Added a LinkedIn button to Contact.
+- Added Depth UI to the work list on the home page.
 
 ## 2026-12-17
 
