@@ -176,7 +176,7 @@ What the repository contains:
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/index.html'>index.html</a></b></td>
-					<td style='padding: 8px;'>- My homepage: introduction with the 3D knot, work (Breakaway, research, coursework and Hangman), About and Contact.</td>
+					<td style='padding: 8px;'>- My homepage: introduction with the 3D knot, work (Breakaway, Depth UI, the CAPK directory, research, coursework and Hangman), About and Contact.</td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='https://github.com/ChristianRodriguez46/ChristianRodriguez46.github.io/blob/main/LICENSE'>LICENSE</a></b></td>
