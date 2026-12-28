@@ -8,6 +8,7 @@ Changes to the portfolio site, newest first.
 - Revised the home page to match it: the kind of work I'm looking for and the tools in About.
 - Added a LinkedIn button to Contact.
 - Added Depth UI to the work list on the home page.
+- Revised the Depth UI setup steps for version 0.7, and added the npm install.
 
 ## 2026-12-17
 
