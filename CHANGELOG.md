@@ -2,6 +2,12 @@
 
 Changes to the portfolio site, newest first.
 
+## 2026-12-28
+
+- Replaced the CV with the new one-page version. The file name is the same, so every CV link opens it.
+- Revised the home page to match it: the kind of work I'm looking for and the tools in About.
+- Added a LinkedIn button to Contact.
+
 ## 2026-12-17
 
 - Added a page for Depth UI, my CSS and JavaScript library (`Projects/depth-ui/`), and its panel at the top of the Projects page. The demo and docs stay on the library's own GitHub Pages, so there is no submodule to update.
